@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AV Orders">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Auto Ventura – Orders</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,700;0,900;1,900&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   BRAND THEME — Auto Ventura website (spec of 2 Dec 2026)
+   ============================================================ */
+:root{
+  --bg:#000; --surface:#181818; --surface-2:#202020;
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.20);
+  --text:#fff; --muted:#969696; --muted-2:#494949;
+  --accent:#FFC000; --tint:rgba(255,192,0,.10);
+  --silver:#9A9A9A; --gold:#FFC000; --diamond:#2F7BFF;
+  --promo:#D7263D; --wa:#25D366; --check:oklch(0.72 0.22 150);
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  --vat-rate:0.17;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{overflow-x:hidden;background:var(--bg);color:var(--text);font-family:var(--font);-webkit-font-smoothing:antialiased}
+body{min-height:100vh;padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+input,select,textarea{font:inherit}
+.y{color:var(--accent)} .spacer{flex:1}
+svg{display:block}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+
+/* ---------- type ---------- */
+.eyebrow{font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:24px;height:1px;background:var(--accent)}
+.h1{font-size:clamp(34px,9vw,48px);font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.05em;line-height:.95;margin-top:10px}
+.cap{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);line-height:1.8;margin-top:10px;max-width:520px}
+.h2{font-size:clamp(22px,6vw,30px);font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.04em;line-height:1}
+.lbl{font-size:11.5px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.lbl .req{color:var(--accent)}
+.sec{padding:34px 0 0}
+.sec-head{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.sec-head .h2{margin-top:8px}
+
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:30;background:rgba(0,0,0,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.bar{display:flex;align-items:center;gap:10px;height:56px}
+.icon-btn{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line-2);color:var(--text)}
+.icon-btn svg{width:18px;height:18px}
+.icon-btn[hidden]{display:none}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:12px;white-space:nowrap}
+.logo svg{width:22px;height:18px}
+.bk-btn{position:relative;display:flex;align-items:center;gap:8px;padding:0 12px;height:40px;border:1px solid var(--line-2);font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.bk-btn svg{width:16px;height:16px;color:var(--accent)}
+.bk-btn b{background:var(--accent);color:#000;font-size:11.5px;min-width:16px;height:16px;display:grid;place-items:center;padding:0 4px}
+.vatsw{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line-2);padding:2px;gap:2px;height:40px}
+.vatsw button{padding:0 9px;font-size:11.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);line-height:1.1}
+.vatsw button small{display:block;font-size:11px;letter-spacing:.1em;font-weight:700}
+.vatsw button.on{background:var(--accent);color:#000}
+.vt{display:block;font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-top:2px}
+@media(max-width:480px){.bk-btn span{display:none}}
+@media(max-width:400px){.logo span{display:none}}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line)}
+.steps div{padding:8px 2px 9px;text-align:center;font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2);border-bottom:2px solid transparent}
+.steps div.done{color:var(--muted)}
+.steps div.on{color:var(--accent);border-bottom-color:var(--accent)}
+.steps[hidden]{display:none}
+
+/* ---------- home: category tiles ---------- */
+.home-head{position:relative;padding:30px 0 6px;overflow:hidden}
+.watermark{position:absolute;right:-10px;top:-10px;font-size:clamp(90px,24vw,220px);font-weight:900;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.06);pointer-events:none;line-height:1}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+@media(min-width:800px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
+.tile{position:relative;aspect-ratio:1;border:1px solid var(--line-2);overflow:hidden;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;background-color:#111;background-size:cover;background-position:center;transition:border-color .15s,transform .1s}
+.tile::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 25%,rgba(0,0,0,.92) 100%)}
+.tile>*{position:relative}
+.tile .ghost{position:absolute;right:-12%;top:-8%;width:75%;color:rgba(255,255,255,.05)}
+.tile .ghost svg{width:100%;height:auto}
+.tile .ic{width:34px;height:34px;border:1px solid rgba(255,192,0,.6);background:rgba(0,0,0,.45);display:grid;place-items:center;color:var(--accent);margin-bottom:8px}
+.tile .ic svg{width:18px;height:18px}
+.tile .tag{font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.tile .nm{overflow-wrap:anywhere;font-size:clamp(13px,3.8vw,18px);font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:1.05;margin-top:3px}
+.tile .vw{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--muted)}
+.tile .vw::before{content:"";width:22px;height:1px;background:var(--accent)}
+.tile:active{transform:scale(.98)}
+.tile:hover{border-color:var(--accent)}
+.xmas{margin-top:20px;display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid rgba(215,38,61,.6);background:linear-gradient(90deg,rgba(10,38,30,.85),rgba(10,38,30,.35));text-align:left;width:100%}
+.xmas>span:first-child{min-width:0;flex:1}
+.xmas .rb{background:var(--promo);color:#fff;font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;padding:4px 7px;white-space:nowrap}
+.xmas b{font-size:13px;font-weight:900;text-transform:uppercase;display:block}
+.xmas small{font-size:12.5px;color:var(--muted)}
+.xmas .pr{margin-left:auto;font-size:26px;font-weight:900;color:var(--accent);letter-spacing:-.04em;white-space:nowrap}
+
+/* ---------- vehicle class picker (full screen) ---------- */
+.picker{position:fixed;inset:0;z-index:50;overflow:auto;background:
+  radial-gradient(60% 40% at 15% 10%,rgba(255,192,0,.16),transparent 70%),
+  radial-gradient(50% 40% at 90% 95%,rgba(37,211,102,.08),transparent 70%),#0b0b0b;
+  padding:calc(28px + env(safe-area-inset-top)) 0 40px}
+.picker .inner{max-width:770px;margin:0 auto;padding:0 18px}
+.picker .close{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px}
+.classes{display:grid;grid-template-columns:1fr;gap:1px;margin-top:26px;background:var(--line)}
+@media(min-width:640px){.classes{grid-template-columns:repeat(3,1fr)}}
+.cls{background:var(--surface);display:flex;flex-direction:column;text-align:left;transition:background .15s}
+.cls .pic{display:grid;place-items:center;padding:22px 18px 10px;color:#d8d8d8}
+.cls .pic svg{width:70%;max-width:190px;height:auto}
+.cls .lab{display:flex;align-items:center;gap:10px;padding:14px 16px;border-top:2px solid transparent;font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase}
+.cls .lab small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.1em;color:var(--muted);margin-top:3px}
+.cls .lab .arr{margin-left:auto;color:var(--muted)}
+.cls .lab .arr svg{width:16px;height:16px}
+.cls:hover,.cls:active{background:#222}
+.cls:hover .lab,.cls:active .lab{border-top-color:var(--accent);color:var(--accent)}
+.cls:hover .arr,.cls:active .arr{color:var(--accent)}
+@media(max-width:639px){.cls{flex-direction:row;align-items:center}.cls .pic{width:44%;padding:16px 8px}.cls .pic svg{width:100%}.cls .lab{flex:1;border-top:0;border-left:2px solid transparent;align-self:stretch}.cls:hover .lab,.cls:active .lab{border-left-color:var(--accent)}}
+.base-link{display:block;margin:22px auto 0;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- category page ---------- */
+.hero{padding:30px 0 26px;border-bottom:1px solid var(--line);background:radial-gradient(70% 90% at 80% 0%,rgba(255,192,0,.08),transparent 70%)}
+.hero p{font-size:14px;line-height:1.6;color:#bdbdbd;margin-top:14px;max-width:620px}
+.sizebar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--line)}
+.seg{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1px solid var(--line-2);background:var(--surface);padding:3px;gap:3px}
+.seg button{padding:9px 14px;font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.seg button.on{background:var(--accent);color:#000}
+.seg.white button.on{background:#fff;color:#000}
+.sizebar .seg{margin-left:auto}
+@media(max-width:520px){.sizebar .seg{margin-left:0;width:100%}}
+.save{font-size:11px;background:var(--accent);color:#000;padding:2px 4px;margin-left:5px;vertical-align:middle;letter-spacing:.1em}
+.notice{display:flex;gap:12px;padding:14px 16px;border:1px solid rgba(255,192,0,.35);background:var(--tint);margin-bottom:16px;font-size:12px;line-height:1.55;color:#cfcfcf}
+.notice b{display:block;color:var(--accent);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:3px}
+
+/* package card */
+.cards{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:720px){.cards{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}}
+.pk{--tier:var(--accent);background:var(--surface);border:1px solid var(--line);border-top:2px solid var(--tier);padding:22px 20px 20px;display:flex;flex-direction:column;position:relative;transition:border-color .15s,box-shadow .15s}
+.pk.t-silver{--tier:var(--silver)} .pk.t-gold{--tier:var(--gold)} .pk.t-diamond{--tier:var(--diamond)}
+.pk.promo{--tier:var(--promo);background:linear-gradient(180deg,rgba(10,38,30,.65),var(--surface) 70%)}
+.pk.sel{border-color:var(--tier);box-shadow:0 0 0 1px var(--tier) inset}
+.pk .num{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--muted-2)}
+.pk .badge{position:absolute;top:16px;right:16px;background:var(--tier);color:#000;font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;padding:5px 8px}
+.pk.t-diamond .badge,.pk.promo .badge{color:#fff}
+.pk .nm{font-size:22px;font-weight:900;text-transform:uppercase;letter-spacing:-.03em;line-height:1.05;color:var(--tier);margin-top:6px;padding-right:96px}
+.pk.plain .nm{color:var(--text)}
+.pk .sub{font-size:11.5px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.pr-row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:16px 0 4px}
+.pr-row .from{width:100%;font-size:11.5px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.pr-row b{font-size:44px;font-weight:900;letter-spacing:-.05em;line-height:1}
+.pr-row .u{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.pr-row .vx{font-size:11.5px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.pr-row .q{font-size:30px;font-weight:900;font-style:italic;color:var(--accent);letter-spacing:-.03em}
+.ticks{list-style:none;margin:14px 0 18px;display:grid;gap:9px;flex:1}
+.ticks li{display:flex;gap:10px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#b8b8b8;line-height:1.35}
+.ticks li svg{width:13px;height:13px;flex:none;color:var(--tier);margin-top:1px}
+.ticks li.base{color:var(--tier)}
+.pk .desc{font-size:13px;color:var(--muted);line-height:1.55;margin:10px 0 16px;flex:1}
+.pick{border-top:1px solid var(--line);padding-top:16px}
+.pick button{width:100%;padding:15px;background:var(--tier);color:#000;font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:8px}
+.pk.t-diamond .pick button,.pk.promo .pick button{color:#fff}
+.pick button svg{width:14px;height:14px}
+.pk.sel .pick button{background:transparent;color:var(--tier);box-shadow:0 0 0 1px var(--tier) inset}
+
+/* add-on rows */
+.rows{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:720px){.rows{grid-template-columns:1fr 1fr}}
+.rw{display:flex;align-items:center;gap:12px;padding:14px;background:var(--surface);border:1px solid var(--line);text-align:left;width:100%}
+.rw.sel{border-color:var(--accent);background:linear-gradient(90deg,var(--tint),var(--surface))}
+.rw .st{width:30px;height:30px;flex:none;border:1px solid var(--line-2);display:grid;place-items:center;color:var(--muted)}
+.rw.sel .st{color:var(--accent);border-color:var(--accent)}
+.rw .st svg{width:14px;height:14px}
+.rw .tx{flex:1;min-width:0}
+.rw .tx b{display:block;font-size:12px;font-weight:900;letter-spacing:.02em;text-transform:uppercase;line-height:1.25}
+.rw .tx small{display:block;font-size:12px;color:var(--muted);margin-top:4px;line-height:1.4}
+.rw .pz{text-align:right;white-space:nowrap}
+.rw .pz b{display:block;font-size:18px;font-weight:900;letter-spacing:-.03em}
+.rw .pz small{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.rw .plus{width:38px;height:38px;flex:none;background:var(--accent);color:#000;display:grid;place-items:center}
+.rw .plus svg{width:16px;height:16px}
+.rw.sel .plus{background:transparent;color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+
+/* ---------- bottom order bar ---------- */
+.obar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(24,24,24,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--accent);transform:translateY(110%);transition:transform .25s}
+.obar.show{transform:none}
+.obar .in{display:flex;align-items:center;gap:12px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));max-width:1100px;margin:0 auto}
+.obar .ct{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.obar .tt{font-size:24px;font-weight:900;color:var(--accent);letter-spacing:-.04em;line-height:1.1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:16px 20px;background:var(--accent);color:#000;font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;text-decoration:none}
+.btn svg{width:14px;height:14px}
+.btn.ghost{background:transparent;color:var(--text);box-shadow:0 0 0 1px var(--line-2) inset}
+.btn.wa{background:var(--wa);color:#fff}
+.btn.block{width:100%}
+
+/* ---------- summary ---------- */
+.panel{background:var(--surface);border:1px solid var(--line);padding:18px;margin-top:14px}
+.panel-t{display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px}
+.panel-t svg{width:16px;height:16px;color:var(--accent)}
+.ln{border-bottom:1px solid var(--line);padding:14px 0}
+.ln:first-of-type{padding-top:0}
+.ln-top{display:flex;gap:12px;align-items:flex-start}
+.ln-top .tx{flex:1}
+.ln-top .tx b{font-size:14px;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;display:block}
+.ln-top .tx small{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ln-top .pp{font-size:20px;font-weight:900;letter-spacing:-.03em;white-space:nowrap}
+.ln-top .pp small{display:block;text-align:right;font-size:11px;letter-spacing:.1em;color:var(--accent);font-weight:900}
+.ln-top .rm{color:var(--muted);width:30px;height:30px;flex:none;display:grid;place-items:center;border:1px solid var(--line)}
+.ln-top .rm svg{width:12px;height:12px}
+.ln details{margin-top:10px}
+.ln summary{font-size:11.5px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);cursor:pointer;list-style:none}
+.ln summary::-webkit-details-marker{display:none}
+.ln summary::before{content:"+ ";color:var(--accent)}
+.ln details[open] summary::before{content:"– "}
+.ln .ticks{margin:10px 0 0;--tier:var(--accent)}
+.agreed{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;background:var(--tint);border:1px solid rgba(255,192,0,.3)}
+.agreed span{font-size:11.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);flex:1}
+.agreed input{width:120px;padding:9px 10px;background:#000;border:1px solid var(--line-2);color:var(--text);font-size:16px;font-weight:700;text-align:right;outline:none;border-radius:0}
+.agreed input:focus{border-color:var(--accent)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;font-size:13px;color:#cfcfcf}
+.tot.big{font-size:15px;font-weight:900;text-transform:uppercase;color:var(--text);padding-top:14px}
+.tot.big span:last-child{font-size:34px;letter-spacing:-.04em;color:var(--accent)}
+.conds{list-style:none;display:grid;gap:10px}
+.conds li{font-size:12.5px;line-height:1.55;color:#c4c4c4;padding-left:16px;position:relative}
+.conds li::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;background:var(--accent)}
+.actions{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:20px}
+.vchip{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px}
+
+/* ---------- checkout ---------- */
+.fields{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:620px){.fields{grid-template-columns:1fr 1fr}}
+.fields .full{grid-column:1/-1}
+.fld{display:grid;gap:8px}
+.fld input,.fld textarea{width:100%;padding:13px 14px;background:#0f0f0f;border:1px solid var(--line-2);color:var(--text);font-size:16px;outline:none;border-radius:0;-webkit-appearance:none;appearance:none}
+.fld input::placeholder,.fld textarea::placeholder{color:#5a5a5a}
+.fld input:focus,.fld textarea:focus{border-color:var(--accent)}
+.fld.err input{border-color:var(--promo)}
+.fld textarea{min-height:90px;resize:vertical}
+.loc{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--accent);color:#000}
+.loc svg{width:18px;height:18px}
+.loc b{font-size:12px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;display:block}
+.loc small{font-size:12.5px}
+.loc .ck{margin-left:auto}
+.month{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font-size:14px;font-weight:900;text-transform:uppercase}
+.days{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;scroll-snap-type:x proximity}
+.days::-webkit-scrollbar{display:none}
+.day{flex:none;width:50px;padding:10px 0;text-align:center;background:#222;border:1px solid var(--line);scroll-snap-align:start}
+.day b{display:block;font-size:16px;font-weight:900}
+.day small{font-size:11px;font-weight:900;letter-spacing:.1em;color:var(--muted)}
+.day.off{opacity:.35;text-decoration:line-through;background:transparent;pointer-events:none}
+.day.on{background:var(--accent);color:#000;border-color:var(--accent)}
+.day.on small{color:#000}
+.day .dot{display:block;width:4px;height:4px;border-radius:50%;background:var(--accent);margin:5px auto 0;opacity:0}
+.day.has .dot{opacity:1}.day.on .dot{background:#000}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+@media(min-width:620px){.slots{grid-template-columns:repeat(6,1fr)}}
+.slot{padding:12px 0;background:var(--surface);font-size:12.5px;font-weight:900;letter-spacing:.08em;color:#bdbdbd}
+.slot.on{background:var(--accent);color:#000}
+.slot.taken{color:var(--muted-2);text-decoration:line-through}
+.empty-msg{font-size:12.5px;color:var(--muted);text-align:center;padding:18px 0;letter-spacing:.06em}
+.switch{display:flex;align-items:center;gap:12px;width:100%;text-align:left}
+.switch .tx{flex:1}
+.switch .tx b{font-size:12.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;display:block}
+.switch .tx small{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tg{width:42px;height:24px;border-radius:99px;background:var(--muted-2);position:relative;flex:none;transition:.2s}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}
+.tg.on{background:var(--accent)} .tg.on::after{left:21px;background:#000}
+.err-msg{color:#ff6b7d;font-size:12px;margin-top:12px;font-weight:700}
+
+/* ---------- start screen: choose the brand ---------- */
+.brands{display:grid;grid-template-columns:1fr;gap:14px;margin-top:26px}
+@media(min-width:760px){.brands{grid-template-columns:1fr 1fr}}
+.brand{position:relative;display:flex;flex-direction:column;text-align:left;padding:26px 22px 22px;background:var(--surface);border:1px solid var(--line-2);border-top:2px solid var(--accent);overflow:hidden;min-height:300px;transition:border-color .15s,transform .1s}
+.brand:active{transform:scale(.99)}
+.brand:hover{border-color:var(--accent)}
+.brand.apx{background:radial-gradient(90% 70% at 100% 0%,rgba(255,192,0,.16),transparent 60%),linear-gradient(160deg,#1d1a10,#0c0c0c 70%)}
+.brand .bg{position:absolute;right:-30px;bottom:-40px;width:200px;color:rgba(255,255,255,.04)}
+.brand .bg svg{width:100%;height:auto}
+.brand>*{position:relative}
+.brand .vip{align-self:flex-start;background:var(--accent);color:#000;font-size:11.5px;font-weight:900;letter-spacing:.14em;padding:5px 9px;margin-bottom:14px}
+.brand .bn{font-size:clamp(30px,8vw,40px);font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.05em;line-height:.95}
+.brand .bd{font-size:14px;line-height:1.55;color:#c8c8c8;margin-top:12px;max-width:420px}
+.brand ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 22px}
+.brand li{font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;padding:6px 8px;border:1px solid var(--line-2);color:#bdbdbd}
+.brand li.new{border-color:rgba(255,192,0,.5);color:var(--accent)}
+.brand .go{margin-top:auto;display:flex;align-items:center;justify-content:space-between;padding-top:14px;border-top:1px solid var(--line);font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.brand .go svg{width:18px;height:18px}
+.switch-brand{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:11.5px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.switch-brand svg{width:12px;height:12px}
+.btag{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.1em;padding:3px 6px;border:1px solid var(--line-2);color:var(--muted);margin-left:8px;vertical-align:middle}
+.btag.apx{border-color:var(--accent);color:var(--accent)}
+
+/* ---------- booking wizard ---------- */
+.wz{margin-top:22px}
+.wz-track{height:2px;background:var(--line-2);position:relative}
+.wz-track i{position:absolute;left:0;top:0;bottom:0;background:var(--accent);transition:width .3s}
+.wz-steps{display:grid;grid-template-columns:repeat(5,1fr);padding:12px 0 4px}
+.wz-steps div{text-align:center;font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2);line-height:1.5}
+.wz-steps div span{display:block;font-size:12.5px}
+.wz-steps div.done{color:var(--muted)}
+.wz-steps div.on{color:var(--accent)}
+.wz-nav{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:18px}
+.wz-nav.single{grid-template-columns:1fr}
+.btn.dim{opacity:.4}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choice{display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 10px;background:#0f0f0f;border:1px solid var(--line-2);text-align:center}
+.choice .ci{width:40px;height:40px;background:#222;display:grid;place-items:center;color:var(--muted)}
+.choice .ci svg{width:18px;height:18px}
+.choice b{font-size:12.5px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+.choice small{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.choice.on{border-color:var(--accent);background:var(--tint)}
+.choice.on .ci{color:var(--accent)}
+.clear-link{margin-top:14px;font-size:11.5px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.extras{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:620px){.extras{grid-template-columns:1fr 1fr}}
+.ex{background:#0a0a0a;border:1px solid var(--line)}
+.ex.on{border-color:var(--accent)}
+.ex-main{display:flex;align-items:center;gap:12px;width:100%;padding:14px;text-align:left}
+.box{width:18px;height:18px;flex:none;border:1px solid var(--muted);display:grid;place-items:center;color:#000}
+.box svg{width:12px;height:12px}
+.on>.ex-main .box,.chk.on .box{background:var(--accent);border-color:var(--accent)}
+.ex-main b{flex:1;font-size:12.5px;font-weight:900;text-transform:uppercase;letter-spacing:.02em;line-height:1.3}
+.ex-main .ep{text-align:right;white-space:nowrap}
+.ex-main .ep b{display:block;color:var(--accent);font-size:14px}
+.ex-main .ep small{font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--muted)}
+.qty{display:flex;align-items:center;gap:10px;padding:0 14px 12px 44px;font-size:11.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.qty button{width:30px;height:30px;border:1px solid var(--line-2);font-weight:900;color:var(--text)}
+.qty b{color:var(--text);font-size:14px;min-width:18px;text-align:center}
+.sm{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:11.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.sm>span:last-child{color:var(--text);text-align:right;letter-spacing:.06em;font-size:12.5px}
+.sm.big{border-bottom:0;padding-top:16px;align-items:center}
+.sm.big>span:last-child{color:var(--accent);font-size:32px;letter-spacing:-.04em;font-style:normal}
+.sm .dep{display:block;font-size:11px;color:var(--accent);margin-top:3px}
+.promo{display:flex}
+.promo input{flex:1;min-width:0;padding:13px 14px;background:#000;border:1px solid var(--line-2);color:var(--text);font-size:16px;outline:none;border-radius:0;text-transform:uppercase}
+.promo button{padding:0 16px;background:#222;border:1px solid var(--line-2);border-left:0;font-size:11.5px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.chk{display:flex;align-items:flex-start;gap:12px;width:100%;padding:14px;background:#000;border:1px solid var(--line-2);text-align:left}
+.chk b{display:block;font-size:12.5px;font-weight:900;text-transform:uppercase;letter-spacing:.04em}
+.chk small{font-size:12.5px;color:var(--muted)}
+.chk.err{border-color:var(--promo)}
+
+/* ---------- done / bookings ---------- */
+.done-ic{width:64px;height:64px;border:2px solid var(--accent);display:grid;place-items:center;color:var(--accent);margin-bottom:18px}
+.done-ic svg{width:30px;height:30px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;font-size:13px;line-height:1.5}
+.kv dt{font-size:11.5px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.kv dd{color:#e6e6e6}
+.bk{background:var(--surface);border:1px solid var(--line);border-left:2px solid var(--accent);padding:16px;margin-top:10px}
+.bk.past{border-left-color:var(--muted-2);opacity:.7}
+.bk-top{display:flex;gap:12px;align-items:flex-start}
+.bk-when{font-size:12px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.bk-who{font-size:17px;font-weight:900;text-transform:uppercase;margin-top:4px}
+.bk-sv{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.5}
+.bk-tot{font-size:20px;font-weight:900;letter-spacing:-.03em;white-space:nowrap}
+.bk-act{display:flex;gap:8px;margin-top:12px}
+.bk-act a,.bk-act button{font-size:11.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;padding:9px 12px;border:1px solid var(--line-2);color:var(--text);text-decoration:none}
+.toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:#fff;color:#000;padding:10px 16px;font-size:12.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;opacity:0;transition:.25s;z-index:80;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.fade{animation:fade .35s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ============================================================
+   APX BY RIVEGO THEME — from the APX website (dark dossier, muted gold,
+   Cormorant Garamond / Newsreader / IBM Plex Mono). Active on body.apx
+   ============================================================ */
+:root{--apx-ink:#0b0b0c;--apx-panel:#111112;--apx-panel-2:#151516;--apx-line:#2a2925;--apx-line-soft:#1d1c1a;
+  --apx-text:#ebe7df;--apx-muted:#a8a298;--apx-dim:#8a847a;--apx-gold:#c8a36d;--apx-gold-hi:#d8b784;--apx-gold-ink:#17120a;
+  --f-display:"Cormorant Garamond",Garamond,"Times New Roman",serif;--f-body:"Newsreader",Georgia,serif;--f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+body.apx{--bg:var(--apx-ink);--surface:var(--apx-panel);--surface-2:var(--apx-panel-2);--line:var(--apx-line);--line-2:#3a3833;
+  --text:var(--apx-text);--muted:var(--apx-muted);--muted-2:#5a564e;--accent:var(--apx-gold);--tint:rgba(200,163,109,.07);
+  --silver:#b3ada2;--gold:var(--apx-gold);--diamond:#8fa6bf;--font:var(--f-body)}
+body.apx ::selection{background:var(--apx-gold);color:var(--apx-gold-ink)}
+body.apx{font-weight:300}
+/* type: display = Cormorant, labels = Plex Mono, body = Newsreader */
+body.apx .h1,body.apx .h2,body.apx .pk .nm,body.apx .tile .nm,body.apx .bk-who,body.apx .month,body.apx .ln-top .tx b,body.apx .xmas b{font-family:var(--f-display);font-weight:400;font-style:normal;text-transform:none;letter-spacing:-.005em}
+body.apx .h1{font-size:clamp(38px,10vw,58px);line-height:1.02}
+body.apx .h2{font-size:clamp(28px,7vw,38px);line-height:1.08}
+body.apx .h1 .y,body.apx .h2 .y{font-style:italic;color:var(--apx-gold)}
+body.apx .eyebrow,body.apx .cap,body.apx .lbl,body.apx .steps div,body.apx .tile .tag,body.apx .tile .vw,body.apx .pk .num,body.apx .pk .sub,body.apx .pk .badge,
+body.apx .pr-row .u,body.apx .pr-row .vx,body.apx .vt,body.apx .seg button,body.apx .btn,body.apx .pick button,body.apx .obar .ct,
+body.apx .panel-t,body.apx .ln summary,body.apx .ln-top .tx small,body.apx .ln-top .pp small,body.apx .agreed span,body.apx .sm,body.apx .kv dt,body.apx .bk-when,
+body.apx .bk-act a,body.apx .bk-act button,body.apx .bk-btn,body.apx .vatsw button,body.apx .wz-steps div,body.apx .choice b,body.apx .choice small,body.apx .clear-link,
+body.apx .switch .tx b,body.apx .switch .tx small,body.apx .day small,body.apx .slot,body.apx .qty,body.apx .promo button,body.apx .toast,body.apx .switch-brand,
+body.apx .btag,body.apx .save,body.apx .notice b,body.apx .rw .pz small,body.apx .ex-main .ep small,body.apx .loc b,body.apx .base-link,body.apx .cls .lab small,body.apx .sm .dep{font-family:var(--f-mono);font-weight:500;font-style:normal}
+body.apx .eyebrow{font-size:12.5px;letter-spacing:.14em}
+body.apx .eyebrow::before{width:40px}
+body.apx .cap{font-family:var(--f-body);font-weight:300;font-size:16px;letter-spacing:0;text-transform:none;line-height:1.6;color:var(--apx-muted)}
+body.apx .lede{font-size:16.5px;line-height:1.7;color:var(--apx-muted);margin-top:14px;max-width:62ch}
+/* header */
+body.apx header{background:color-mix(in srgb,var(--apx-ink) 88%,transparent);border-bottom-color:var(--apx-line-soft)}
+body.apx .logo{display:flex;align-items:baseline;gap:9px;letter-spacing:0;text-transform:none}
+body.apx .logo svg{display:none}
+body.apx .logo b{font-family:var(--f-display);font-weight:500;font-size:26px;letter-spacing:.08em;color:var(--apx-text)}
+body.apx .logo small{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--apx-gold)}
+@media(max-width:400px){body.apx .logo span{display:inline}body.apx .logo small{display:none}}
+body.apx .icon-btn,body.apx .bk-btn,body.apx .vatsw{border-color:var(--apx-line)}
+body.apx .vatsw button.on,body.apx .seg button.on,body.apx .day.on,body.apx .slot.on{background:var(--apx-gold);color:var(--apx-gold-ink)}
+body.apx .bk-btn b{background:var(--apx-gold);color:var(--apx-gold-ink)}
+body.apx .steps{border-top-color:var(--apx-line-soft)}
+/* home */
+body.apx .home-head::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 70% at 85% 0%,rgba(200,163,109,.10),transparent 65%);pointer-events:none}
+body.apx .home-head>*:not(.watermark){position:relative}
+body.apx .watermark{font-family:var(--f-display);font-weight:400;letter-spacing:.08em;-webkit-text-stroke:1px var(--apx-line)}
+body.apx .tile{border-color:var(--apx-line);background-color:var(--apx-panel)}
+body.apx .tile::before{background:linear-gradient(180deg,rgba(11,11,12,.15) 20%,rgba(11,11,12,.95) 100%)}
+body.apx .tile::after{content:"";position:absolute;top:-1px;left:-1px;width:48px;height:2px;background:var(--apx-gold)}
+body.apx .tile .ic{border-color:var(--apx-line);background:rgba(11,11,12,.6);color:var(--apx-gold)}
+body.apx .tile .ghost{color:rgba(200,163,109,.05)}
+body.apx .tile .nm{font-size:clamp(19px,5vw,25px);line-height:1.1;margin-top:4px}
+body.apx .tile .vw::before{background:var(--apx-gold)}
+body.apx .tile:hover{border-color:#4a4335}
+body.apx .switch-brand{border-bottom:1px solid var(--apx-line);padding-bottom:4px}
+/* category page + cards (dossier style) */
+body.apx .hero{background:radial-gradient(70% 90% at 85% 0%,rgba(200,163,109,.08),transparent 65%);border-bottom-color:var(--apx-line-soft)}
+body.apx .hero p,body.apx .pk .desc,body.apx .rw .tx small{font-family:var(--f-body);color:var(--apx-muted);font-size:15px;line-height:1.65}
+body.apx .szn{font-family:var(--f-display);font-weight:500!important;text-transform:none!important;font-size:22px}
+body.apx .szn span{font-family:var(--f-body);font-weight:300!important;font-size:14px!important}
+body.apx .sizebar{border-bottom-color:var(--apx-line-soft)}
+body.apx .seg{background:transparent;border-color:var(--apx-line)}
+body.apx .notice{border-color:var(--apx-line);border-left:2px solid var(--apx-gold);background:var(--apx-panel);color:var(--apx-muted);font-size:14px}
+body.apx .pk{background:linear-gradient(180deg,var(--apx-panel-2),var(--apx-panel));border:1px solid var(--apx-line)}
+body.apx .pk::before{content:"";position:absolute;top:-1px;left:-1px;width:84px;height:2px;background:var(--tier)}
+body.apx .pk.sel{border-color:var(--tier);box-shadow:none}
+body.apx .pk .nm{font-size:28px;line-height:1.1}
+body.apx .pk .badge{background:transparent;color:var(--tier);border:1px solid var(--tier);font-size:11.5px;letter-spacing:.14em}
+body.apx .pr-row b{font-family:var(--f-display);font-weight:500;font-size:48px;letter-spacing:0}
+body.apx .pr-row .q{font-family:var(--f-display);font-weight:400;font-size:34px;letter-spacing:0;color:var(--apx-gold)}
+body.apx .pr-row .from{color:var(--apx-gold);font-weight:900}
+body.apx .ticks li{font-family:var(--f-body);font-weight:300;font-size:15px;letter-spacing:0;text-transform:none;color:var(--apx-muted);align-items:baseline}
+body.apx .ticks li svg{display:none}
+body.apx .ticks li::before{content:"";flex:0 0 14px;height:1px;background:var(--tier);transform:translateY(-4px)}
+body.apx .ticks li.base{color:var(--apx-text)}
+body.apx .pick{border-top-color:var(--apx-line)}
+body.apx .pick button,body.apx .pk.t-diamond .pick button,body.apx .pk.promo .pick button{color:var(--apx-gold-ink);letter-spacing:.14em}
+body.apx .pk.sel .pick button{background:transparent;color:var(--tier)}
+body.apx .rw{background:var(--apx-panel);border-color:var(--apx-line)}
+body.apx .rw.sel{border-color:var(--apx-gold);background:var(--apx-panel-2)}
+body.apx .rw .tx b{font-family:var(--f-display);font-weight:500;font-size:20px;text-transform:none;letter-spacing:0}
+body.apx .rw .pz b,body.apx .ln-top .pp,body.apx .bk-tot,body.apx .ex-main .ep b{font-family:var(--f-display);font-weight:500;letter-spacing:0}
+body.apx .rw .plus{background:transparent;color:var(--apx-gold);box-shadow:0 0 0 1px var(--apx-line) inset}
+/* buttons */
+body.apx .btn{background:var(--apx-gold);color:var(--apx-gold-ink);font-size:12.5px;letter-spacing:.14em;padding:17px 24px;transition:background .2s}
+body.apx .btn:hover{background:var(--apx-gold-hi)}
+body.apx .btn.ghost{background:transparent;color:var(--apx-text);box-shadow:0 0 0 1px var(--apx-line) inset}
+body.apx .btn.ghost:hover{color:var(--apx-gold-hi);box-shadow:0 0 0 1px var(--apx-gold) inset}
+body.apx .btn.wa{background:var(--apx-panel-2);color:var(--apx-gold);box-shadow:0 0 0 1px var(--apx-gold) inset}
+/* order bar */
+body.apx .obar{background:color-mix(in srgb,var(--apx-panel-2) 94%,transparent);border-top-color:var(--apx-gold)}
+body.apx .obar .tt{font-family:var(--f-display);font-weight:500;font-size:30px;letter-spacing:0;color:var(--apx-gold)}
+/* summary / panels */
+body.apx .panel{background:linear-gradient(180deg,var(--apx-panel-2),var(--apx-panel));border-color:var(--apx-line);position:relative;padding:22px 20px}
+body.apx .panel::before{content:"";position:absolute;top:-1px;left:-1px;width:84px;height:2px;background:var(--apx-gold)}
+body.apx .panel-t{font-size:12.5px;letter-spacing:.14em;color:var(--apx-gold)}
+body.apx .panel-t svg{display:none}
+body.apx .ln{border-bottom-color:var(--apx-line)}
+body.apx .ln-top .tx b{font-size:22px}
+body.apx .agreed{background:transparent;border:0;border-left:2px solid var(--apx-gold);padding:6px 0 6px 12px}
+body.apx .agreed input,body.apx .promo input{background:transparent;border:0;border-bottom:1px solid var(--apx-line);font-family:var(--f-display);font-size:22px}
+body.apx .agreed input:focus,body.apx .promo input:focus{border-bottom-color:var(--apx-gold)}
+body.apx .tot{color:var(--apx-muted);font-size:15px}
+body.apx .tot.big,body.apx .sm.big>span:first-child{font-family:var(--f-mono);font-weight:500;font-size:12.5px;letter-spacing:.14em}
+body.apx .tot.big span:last-child,body.apx .sm.big>span:last-child{font-family:var(--f-display);font-weight:500;font-size:40px;letter-spacing:0;color:var(--apx-gold)}
+body.apx .conds li{font-family:var(--f-body);font-size:15px;line-height:1.65;color:var(--apx-muted);padding-left:26px}
+body.apx .conds li::before{width:14px;height:1px;top:12px;background:var(--apx-dim)}
+body.apx .sm{border-bottom-color:var(--apx-line);font-size:12px;letter-spacing:.14em}
+body.apx .sm>span:last-child{font-family:var(--f-body);font-weight:400;font-size:15px;letter-spacing:0;text-transform:none}
+/* checkout: underlined fields like the website form */
+body.apx .fld input,body.apx .fld textarea{background:transparent;border:0;border-bottom:1px solid var(--apx-line);padding:8px 0 10px;font-family:var(--f-body);font-size:17px}
+body.apx .fld input::placeholder,body.apx .fld textarea::placeholder{color:#57534d}
+body.apx .fld input:focus,body.apx .fld textarea:focus{border-bottom-color:var(--apx-gold)}
+body.apx .fld.err input{border-bottom-color:#d98f7c}
+body.apx .lbl{font-size:12px;letter-spacing:.14em}
+body.apx .day{background:var(--apx-panel);border-color:var(--apx-line)}
+body.apx .day b{font-family:var(--f-display);font-weight:500;font-size:20px}
+body.apx .slots{background:var(--apx-line);border-color:var(--apx-line)}
+body.apx .slot{background:var(--apx-panel);color:var(--apx-muted)}
+body.apx .choice,body.apx .ex,body.apx .chk{background:var(--apx-panel);border-color:var(--apx-line)}
+body.apx .choice .ci{background:var(--apx-panel-2);border:1px solid var(--apx-line)}
+body.apx .choice.on,body.apx .ex.on{border-color:var(--apx-gold);background:var(--apx-panel-2)}
+body.apx .ex-main b,body.apx .chk b{font-family:var(--f-body);font-weight:400;font-size:15px;text-transform:none;letter-spacing:0}
+body.apx .chk small{font-family:var(--f-body);font-size:14px}
+body.apx .box{border-color:var(--apx-dim);color:var(--apx-gold-ink)}
+body.apx .promo button{background:transparent;border:0;border-bottom:1px solid var(--apx-line);color:var(--apx-gold)}
+body.apx .loc{background:var(--apx-panel);color:var(--apx-text);border:1px solid var(--apx-line);border-left:2px solid var(--apx-gold)}
+body.apx .tg{border-radius:0;background:var(--apx-line)}
+body.apx .tg::after{border-radius:0;background:var(--apx-muted)}
+body.apx .tg.on{background:var(--apx-gold)} body.apx .tg.on::after{background:var(--apx-gold-ink)}
+body.apx .wz-track{background:var(--apx-line)}
+body.apx .err-msg{color:#d98f7c;font-family:var(--f-body);font-weight:400;font-size:14px}
+/* done + bookings */
+body.apx .done-ic{border:1px solid var(--apx-gold)}
+body.apx .kv dd{font-family:var(--f-body);font-size:15px;color:var(--apx-text)}
+body.apx .bk{background:var(--apx-panel);border-color:var(--apx-line);border-left:2px solid var(--apx-gold)}
+body.apx .bk-who{font-size:24px}
+body.apx .bk-sv{font-family:var(--f-body);font-size:14px}
+body.apx .toast{background:var(--apx-gold);color:var(--apx-gold-ink)}
+body.apx .watermark{-webkit-text-stroke-color:#1a1917}
+body.apx .xmas{background:linear-gradient(180deg,var(--apx-panel-2),var(--apx-panel));border:1px solid var(--apx-line);border-left:2px solid var(--apx-gold)}
+body.apx .xmas .rb{background:transparent;color:var(--apx-gold);border:1px solid var(--apx-gold);font-family:var(--f-mono);font-weight:500}
+body.apx .xmas b{font-size:20px}
+body.apx .xmas small{font-family:var(--f-body);font-size:14px;color:var(--apx-muted)}
+body.apx .xmas .pr{font-family:var(--f-display);font-weight:500;font-size:32px;letter-spacing:0;color:var(--apx-gold)}
+/* APX prices: plain, high-legibility font (Inter, lining figures) */
+body.apx .pr-row b,body.apx .pr-row .q,body.apx .rw .pz b,body.apx .ln-top .pp,body.apx .bk-tot,body.apx .ex-main .ep b,body.apx .xmas .pr,
+body.apx .obar .tt,body.apx .tot span:last-child,body.apx .tot.big span:last-child,body.apx .sm.big>span:last-child,body.apx .agreed input{
+  font-family:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;font-weight:400;font-style:normal;letter-spacing:0;font-variant-numeric:lining-nums tabular-nums}
+/* the APX card on the start screen always uses the APX look */
+.brand.apx{background:radial-gradient(70% 60% at 100% 0%,rgba(200,163,109,.12),transparent 60%),linear-gradient(180deg,#151516,#0b0b0c);border-color:#2a2925;border-top:1px solid #2a2925}
+.brand.apx::before{content:"";position:absolute;top:-1px;left:-1px;width:84px;height:2px;background:#c8a36d}
+.brand.apx:hover{border-color:#4a4335}
+.brand.apx .bg{color:rgba(200,163,109,.05)}
+.brand.apx .vip{background:transparent;color:#c8a36d;border:1px solid #c8a36d;font-family:var(--f-mono);font-weight:500;letter-spacing:.14em}
+.brand.apx .bn{font-family:var(--f-display);font-weight:500;font-style:normal;text-transform:none;letter-spacing:.08em;font-size:clamp(46px,12vw,60px);color:#ebe7df;display:flex;align-items:baseline;gap:12px}
+.brand.apx .bn small{font-family:var(--f-mono);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#c8a36d}
+.brand.apx .bd{font-family:var(--f-body);font-weight:300;font-size:16px;line-height:1.65;color:#a8a298}
+.brand.apx li{font-family:var(--f-mono);font-weight:500;font-size:11.5px;letter-spacing:.1em;border-color:#2a2925;color:#a8a298}
+.brand.apx li.new{border-color:rgba(200,163,109,.55);color:#c8a36d}
+.brand.apx .go{border-top-color:#2a2925;color:#c8a36d;font-family:var(--f-mono);font-weight:500;letter-spacing:.14em}
+
+/* ============================================================
+   PHONE PASS — the app is used mainly on phones
+   ============================================================ */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{overflow-x:clip}
+body{min-height:100dvh;touch-action:manipulation}
+header{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+.icon-btn{width:44px;height:44px;flex:none}
+.bk-btn{height:44px;min-width:44px;justify-content:center;flex:none}
+.vatsw{height:44px;flex:none}
+.vatsw button{min-width:48px}
+.logo{min-height:44px;min-width:32px}
+.seg button{min-height:42px}
+.switch-brand{min-height:44px;margin-top:8px}
+.ln summary{padding:12px 0}
+.ln details{margin-top:0}
+.ln-top .rm{width:44px;height:44px}
+.pick button{min-height:50px}
+.btn{min-height:50px}
+.bk-act{flex-wrap:wrap}
+.bk-act a,.bk-act button{min-height:44px;display:inline-flex;align-items:center;justify-content:center;flex:1}
+.qty button{width:44px;height:44px}
+.qty b{font-size:16px}
+.slot{min-height:46px;font-size:14px}
+.day{min-height:68px;width:54px}
+.rw,.ex-main{min-height:56px}
+.base-link,.clear-link{min-height:44px}
+.promo button{min-height:48px;min-width:80px}
+.fld input,.agreed input{min-height:48px}
+.agreed input{font-size:18px}
+.switch{min-height:48px}
+button:active{opacity:.75}
+@media(max-width:600px){
+  .wrap{padding-left:16px;padding-right:16px}
+  .bar{gap:8px}
+  .steps div{font-size:10px;letter-spacing:.02em;padding:10px 0}
+  .wz-steps div{font-size:10px!important;letter-spacing:0!important}
+  .wz-steps div span{font-size:13px}
+  .hero{padding:20px 0 18px}
+  .home-head{padding-top:22px}
+  .sec{padding-top:26px}
+  .wzhead{padding-top:18px!important}
+  .wzhead .h1{font-size:30px}
+  .wzhead .cap{display:none}
+  .wz{margin-top:14px}
+  .panel{padding:18px 14px}
+  .tiles{gap:10px}
+  .tile{padding:12px;aspect-ratio:auto;min-height:172px}
+  .tile .nm{font-size:15px;overflow-wrap:normal;hyphens:auto}
+  body.apx .tile .nm{font-size:20px}
+  .xmas{flex-wrap:wrap}
+  .xmas>span:first-child{flex:1 1 180px}
+  .ticks li{font-size:12.5px}
+  .tot{font-size:15px}
+  .conds li{font-size:14px}
+  .obar .ct{max-width:210px;line-height:1.4}
+}
+@media(max-width:380px){
+  .wrap{padding-left:12px;padding-right:12px}
+  .bar{gap:6px}
+  .vatsw button{min-width:42px;padding:0 6px}
+  .steps div,.wz-steps div{font-size:9px!important;letter-spacing:0!important}
+}
+/* no sideways overflow on narrow phones */
+.extras,.rows,.cards,.fields,.classes{grid-template-columns:minmax(0,1fr)}
+@media(min-width:620px){.extras,.fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:640px){.classes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:720px){.rows{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}}
+.wz-nav,.actions{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+.wz-nav.single{grid-template-columns:minmax(0,1fr)}
+.wz-nav .btn,.actions .btn,.btn.block{white-space:normal;text-align:center;line-height:1.4;padding-left:12px;padding-right:12px;min-width:0}
+.ex-main b{min-width:0;overflow-wrap:anywhere}
+.ln summary{min-height:44px;display:flex;align-items:center;gap:4px}
+body.apx .logo{align-items:center}
+.ex-main b{overflow-wrap:break-word}
+@media(max-width:600px){
+  .ex-main{gap:10px;padding:12px}
+  .ex-main .ep small{display:block;max-width:72px;margin-left:auto;white-space:normal;line-height:1.35}
+  .qty{padding-left:12px}
+  .tile .nm,body.apx .tile .nm{hyphens:manual}
+  body.apx,body.apx .hero p,body.apx .lede,body.apx .cap,body.apx .ticks li,body.apx .conds li,body.apx .tot,body.apx .pk .desc,body.apx .xmas small,body.apx .rw .tx small{font-weight:400}
+  body.apx .lede,body.apx .cap,body.apx .hero p,body.apx .ticks li,body.apx .conds li{color:#bdb8ae}
+}
+/* ---------- pickup calculator ---------- */
+:root{--c-ours:#2563eb;--c-client:#ea580c}
+body.apx{--c-client:#60a5fa}
+.calc-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+@media(max-width:860px){.calc-grid{grid-template-columns:minmax(0,1fr)}}
+.calc-side{display:flex;flex-direction:column;gap:14px;position:sticky;top:calc(env(safe-area-inset-top,0px)+72px)}
+@media(max-width:860px){.calc-side{position:static}}
+.calc-leg{display:flex;gap:12px}
+.calc-rail{display:flex;flex-direction:column;align-items:center;width:36px;flex:none}
+.calc-stop{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:900;border:2px solid var(--text);background:var(--bg);flex:none;z-index:1}
+body.apx .calc-stop{font-family:var(--f-mono);font-size:13px;border-color:var(--apx-dim)}
+.calc-track{flex:1;width:3px;min-height:12px;margin:3px 0}
+.calc-track.t-ours{background:var(--c-ours)}
+.calc-track.t-client{background:var(--c-client)}
+.calc-track.t-wait{background:repeating-linear-gradient(180deg,var(--muted-2) 0 3px,transparent 3px 7px)}
+.calc-body{flex:1;min-width:0;padding-bottom:6px}
+.calc-body .fld input:disabled{opacity:.5}
+.calc-detail{font-size:12px;color:var(--muted);margin-top:4px;font-variant-numeric:tabular-nums}
+.calc-cost{font-weight:900;font-size:17px;letter-spacing:-.03em;white-space:nowrap}
+body.apx .calc-cost{font-family:'Inter',system-ui,sans-serif;font-weight:400}
+.calc-body .panel,.calc-side .panel{margin-top:0}
+.calc-vtype{display:flex;gap:4px;margin:6px 0}
+.calc-vtype button{font-size:11px;padding:5px 10px;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:4px;cursor:pointer;min-height:32px;font-weight:700;letter-spacing:.02em}
+.calc-vtype .on{color:#fff;border-color:transparent}
+.calc-vtype .on-ours{background:var(--c-ours)}
+.calc-vtype .on-client{background:var(--c-client)}
+body.apx .calc-vtype .on-ours{color:#1a1a1a}
+.calc-del{border:0;background:none;color:var(--muted);cursor:pointer;padding:4px 6px;font-size:17px;line-height:1;opacity:.5;border-radius:4px;min-width:32px;min-height:32px;display:grid;place-items:center}
+.calc-del:active{opacity:1;color:#e74c3c}
+.calc-add{display:flex;gap:8px;padding:4px 0 0;margin-left:48px}
+.calc-add button{font-size:12px;padding:10px 14px;border:1.5px dashed var(--line);background:transparent;color:var(--muted);border-radius:8px;cursor:pointer;flex:1;min-height:44px}
+.calc-add button:active{background:var(--hover)}
+.calc-new{border:2px dashed var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+.calc-route-card{border-left:4px solid var(--muted);border-radius:8px;padding:10px 12px;margin-bottom:8px;background:var(--surface);border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.calc-route-card .rc-head{display:flex;justify-content:space-between;align-items:center;gap:4px}
+.calc-route-card .rc-type{font-size:12px;font-weight:700;letter-spacing:.02em}
+.calc-route-card .rc-cities{font-size:14px;margin-top:3px}
+.calc-route-card .rc-detail{font-size:11px;color:var(--muted);margin-top:2px}
+.calc-confirm{width:100%;min-height:48px;font-size:15px;font-weight:700;border-radius:10px;cursor:pointer;border:0;color:#fff;background:var(--c-ours);margin-top:12px}
+.calc-confirm:active{opacity:.8}
+body.apx .calc-confirm{background:var(--apx-gold);color:#1a1a1a}
+.calc-vtype .on-wait{background:#d97706;color:#fff}
+.calc-empty{text-align:center;padding:24px;color:var(--muted);font-size:13px}
+.calc-route-card .rc-fields{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.calc-route-card .rc-fields .fld{flex:1;min-width:80px}
+.calc-route-card .rc-fields input{font-size:13px;padding:6px 8px;min-height:36px}
+.calc-route-card .rc-actions{display:flex;gap:8px;margin-top:6px}
+.calc-route-card .rc-actions button{font-size:12px;padding:4px 10px;min-height:30px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--fg);cursor:pointer;display:flex;align-items:center;gap:4px}
+.calc-route-card .rc-actions button:active{opacity:.7}
+.calc-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.calc-chip{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border:1px solid var(--line);display:inline-flex;align-items:center;gap:5px;color:var(--muted)}
+.calc-chip i{width:8px;height:8px;border-radius:50%;flex:none;display:block}
+.calc-chip.c-ours i{background:var(--c-ours)}
+.calc-chip.c-client i{background:var(--c-client)}
+.calc-chip.c-wait i{background:var(--muted-2)}
+.calc-tot{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--text);padding-top:10px;margin-top:6px}
+.calc-tot .k{font-weight:900;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.calc-tot .v{font-size:28px;font-weight:900;letter-spacing:-.03em}
+body.apx .calc-tot{border-top-color:var(--apx-line)}
+body.apx .calc-tot .v{font-family:'Inter',system-ui,sans-serif;font-weight:400;color:var(--accent)}
+.calc-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.calc-meta div{background:var(--surface-2);padding:8px 10px;border:1px solid var(--line)}
+.calc-meta b{display:block;font-size:16px;font-weight:900;font-variant-numeric:tabular-nums}
+body.apx .calc-meta b{font-family:'Inter',system-ui,sans-serif;font-weight:400}
+.calc-meta small{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.calc-loc{position:relative}
+.calc-loc input[type="text"]{width:100%;padding-right:34px}
+.calc-loc-x{position:absolute;right:4px;bottom:5px;border:0;background:var(--surface-2);font-size:15px;line-height:1;color:var(--muted);cursor:pointer;padding:5px 8px;border-radius:4px}
+.calc-loc-dd{display:none;position:absolute;left:0;right:0;top:100%;background:var(--surface);border:1px solid var(--line);border-top:0;max-height:200px;overflow-y:auto;-webkit-overflow-scrolling:touch;z-index:10;border-radius:0 0 8px 8px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.calc-loc-dd.open{display:block}
+.calc-loc-dd div{padding:10px 14px;min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:14px;border-bottom:1px solid var(--line)}
+.calc-loc-dd div:last-child{border-bottom:0}
+.calc-loc-dd div:active{background:var(--hover)}
+.calc-loc-dd .no{color:var(--muted);pointer-events:none;font-style:italic;min-height:38px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <button class="icon-btn" id="backBtn" aria-label="Back" hidden></button>
+    <button class="logo" id="homeBtn" aria-label="Home">
+      <svg viewBox="0 0 24 20" fill="none" stroke="#fff" stroke-width="2.2"><path d="M1 19 9 1M7 19 15 1M13 19l4-9M17 10l6 9"/></svg>
+      <span id="brandName">Auto Ventura</span>
+    </button>
+    <div class="spacer"></div>
+    <div class="vatsw" id="vatSw" role="group" aria-label="Show prices"><button data-vatmode="excl">Excl.<small>VAT</small></button><button data-vatmode="incl">Incl.<small>VAT</small></button></div>
+    <button class="bk-btn" id="bookingsBtn"></button>
+  </div>
+  <div class="wrap steps" id="steps" hidden></div>
+</header>
+
+<main id="app"></main>
+
+<div class="obar" id="obar"><div class="in">
+  <div><div class="ct" id="obCount"></div><div class="tt" id="obTotal"></div></div>
+  <div class="spacer"></div>
+  <button class="btn" id="obGo"></button>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   CATALOGUE — from "Auto Ventura – Price List.xlsx" + website spec
+   p: [small, medium, large] (€) · single number = same for all sizes · null = on quote
+   from: "starting from" price · vat:"excl" = list price is excl. VAT (HTVA)
+   items WITHOUT vat:"excl" use LIST_PRICES_VAT below
+   t: tier colour (silver / gold / diamond) · ticks: what's included
+   img: optional photo for the category tile (put the file in an "images" folder)
+   ============================================================ */
+const CATS = [
+ {id:"cleaning", name:"Cleaning and washing", tag:"Cleaning", icon:"sparkle", sized:true, img:"images/cleaning.jpg",
+  eyebrow:"Deep cleaning", title:"Cleaning & Washing",
+  groups:[
+   {eyebrow:"Service packages", title:"Treatment packs", kind:"cards", items:[
+    {id:"silver", n:"Pack Silver", sub:"Basic cleaning", t:"silver", p:[125,145,175], u:"Per session",
+     ticks:["Basic interior cleaning","Carpet cleaning","Exterior wash (snow foam)","Wheel cleaning","Tire shine finish","Door frame cleaning","Air freshener"]},
+    {id:"gold", n:"Pack Gold", sub:"Deep cleaning", t:"gold", badge:"Signature care", p:[195,215,245], u:"Per session",
+     base:"Silver pack +", ticks:["Deep and detailed interior vacuuming","Seat and carpet shampooing","Steam-detailed interior","Fuel cap cleaning","Wheel decontamination","Exterior plastic restoration","Ventilation disinfection"]},
+    {id:"diamond", n:"Pack Diamond", sub:"Premium cleaning", t:"diamond", p:[245,275,305], u:"Per session",
+     base:"All Gold services +", ticks:["Interior plastic restoration","Paint decontamination",{t:"Steam engine bay cleaning",only:[1]}]},
+   ]},
+   {eyebrow:"New", title:"The Platinum collection", intro:"Our most complete treatments, with the seats removed and refitted.", kind:"cards", items:[
+    {id:"plat-int", n:"Platinum Interior", sub:"Premium interior restoration", t:"diamond", badge:"Signature care", p:[524,624,724], u:"Per session",
+     ticks:["Seat removal and refitting","Deep cleaning of the entire cabin","Seat and carpet shampooing","Cleaning under the seats","Plastic cleaning and finishing","Interior window cleaning"]},
+    {id:"plat-full", n:"Platinum Complete", sub:"Complete vehicle restoration", t:"diamond", badge:"Signature care", p:[674,774,874], u:"Per session",
+     base:"Platinum Interior +", ticks:["Hand exterior wash","Deep wheel cleaning","Tyre cleaning and dressing","Exterior window cleaning","Door frame cleaning"]},
+   ]},
+   {eyebrow:"Tailored services", title:"Individual services", kind:"rows", items:[
+    {id:"int-gold", n:"Interior Gold", p:[145,165,195], u:"Per service"},
+    {id:"ext-wash", n:"Exterior car wash", p:[75,85,95], u:"Per service"},
+    {id:"int-silver", n:"Interior detail Silver", p:[105,115,125], u:"Per service"},
+    {id:"moto", n:"Motorcycle wash", p:115, u:"Per service", d:"Single price, not size-based"},
+   ]},
+  ]},
+
+ {id:"ceramic", name:"Ceramic protection", tag:"Protection", icon:"shieldCheck", sized:true, img:"images/ceramic.jpg",
+  eyebrow:"Ceramic shield", title:"Ceramic Protection",
+  intro:"A liquid polymer rich in silicon dioxide (SiO2) that bonds to the clear coat. Once cured it does not wash off — it wears down slowly.",
+  groups:[
+   {eyebrow:"Main packages", title:"Main packages", kind:"cards", items:[
+    {id:"xmas", n:"Christmas – Special pack", sub:"Offer valid from 1 to 31 December 2026", promo:true, badge:"Most popular", p:695, vat:"excl", u:"Per treatment",
+     ticks:["1-step polish","3-year ceramic treatment","Underbody wash","Basic interior cleaning (Silver)"],
+     cond:"Christmas pack: valid 1–31 December 2026 only, limited number of appointments. €695 excl. VAT = €813.15 incl. VAT."},
+   ]},
+   {eyebrow:"Precision add-ons", title:"Specialized services", kind:"rows", items:[
+    {id:"cc1", n:"Ceramic coating 1 year", p:[520,560,590], u:"Base rate"},
+    {id:"cc3", n:"Ceramic coating 3 years", p:[650,690,720], u:"Base rate"},
+    {id:"cc5", n:"Ceramic coating 5 years", p:[600,890,920], u:"Base rate"},
+    {id:"ccw", n:"Ceramic coating wheels up to 2 years", p:380, u:"Base rate"},
+   ], cond:"Ceramic coating: paint correction is a separate service if the paint needs it first."},
+  ]},
+
+ {id:"ppf", name:"PPF – Paint protection film", tag:"Protection", icon:"shield", sized:true, img:"images/ppf.jpg",
+  eyebrow:"PPF protection", title:"PPF Technology",
+  intro:"A transparent thermoplastic polyurethane film that protects the paint against scratches, stone chips, road debris and stains.",
+  groups:[
+   {eyebrow:"Application types", title:"PPF application types", kind:"cards", items:[
+    {id:"ppf-bumper", n:"Bumper PPF", sub:"Front and rear bumpers", p:490, from:true, vat:"excl", plain:true,
+     ticks:["Scratch protection","Stone chip resistance","Impact absorption","Invisible finish","Easy maintenance"]},
+    {id:"ppf-front", n:"Full front PPF", sub:"Hood, front bumper, headlights, mirrors", p:1500, from:true, vat:"excl", plain:true,
+     ticks:["Full front coverage","Hood & bumper protection","Headlight protection","Mirror coverage","Self-healing film"]},
+    {id:"ppf-full", n:"Full PPF application", sub:"All exposed surfaces", p:3500, from:true, vat:"excl", plain:true,
+     ticks:["Total vehicle coverage","Maximum paint protection","Long-term durability","UV & stain resistant","Premium invisible finish"]},
+   ], cond:"PPF: “starting from” prices, excl. VAT (HTVA). Final price confirmed on quote. Warranty: 10 years on the material, 5 years on the installation."},
+  ]},
+
+ {id:"paint", name:"Paint correction", tag:"Repair", icon:"hammer", sized:true, img:"images/paint.jpg",
+  eyebrow:"Paint correction", title:"Paint Correction",
+  intro:"Our experts perform paint correction in several stages to restore shine and protection to your vehicle.",
+  groups:[
+   {eyebrow:"Main packages", title:"Main packages", kind:"cards", items:[
+    {id:"lux", n:"Lux-Detail", sub:"Exterior detail & ceramic protection", p:[450,510,570], u:"Per treatment", plain:true,
+     ticks:["Hand wash (exterior)","Detailed door jambs","Paint decontamination","Exterior glass cleaning","Wheel cleaning","Exterior plastic restoration","Paint correction & gloss polishing (1 step)","Ceramic protection – 1 year"]},
+    {id:"shield", n:"Paint Shield", sub:"Advanced polishing with ceramic", badge:"Most popular", p:[660,700,750], u:"Per treatment", plain:true,
+     ticks:["Hand wash (exterior)","Detailed door jambs","Paint decontamination","Exterior plastic restoration","Exterior glass cleaning","Wheel cleaning","Paint correction & gloss polishing (2 steps)","Headlight polishing (front & rear)","Ceramic protection – 3 years"]},
+    {id:"shield-plus", n:"Paint Shield Plus", sub:"Premium paint protection", p:[910,970,1020], u:"Per treatment", plain:true,
+     ticks:["Hand wash (exterior)","Detailed door jambs","Paint decontamination","Exterior plastic restoration","Exterior glass cleaning","Wheel cleaning","Paint correction & gloss polishing (3 steps)","Headlight polishing (front & rear)","Ceramic protection – 5 years"]},
+   ]},
+   {eyebrow:"Service", title:"Individual services", kind:"rows", items:[
+    {id:"int-pol", n:"Interior polishing", p:140, u:"Per service"},
+    {id:"p1", n:"1-step polish", p:[300,350,400], u:"Per service", d:"Correction factor 70–80%"},
+    {id:"p2", n:"2-step polish", p:[450,500,550], u:"Per service", d:"Correction factor 80–90%"},
+    {id:"p3", n:"3-step polish", p:[650,700,750], u:"Per service", d:"Correction factor 90–98%"},
+    {id:"glass", n:"Car glass polish & protection", p:160, u:"Per service"},
+    {id:"head", n:"Headlight polish (front & rear)", p:120, u:"Per service"},
+   ]},
+  ]},
+
+ {id:"wrap", name:"Car wrapping", tag:"Expert detailing", icon:"drops", sized:false, img:"images/wrapping.jpg",
+  eyebrow:"Premium skins", title:"Car Wrapping",
+  intro:"Change the identity of your vehicle without touching the paint.",
+  groups:[
+   {eyebrow:"Our customization solutions", title:"Wrapping services", kind:"cards", items:[
+    {id:"w-full", n:"Full colour change", sub:"Full colour change wrap", p:3000, from:true, vat:"excl", plain:true,
+     d:"A complete body transformation with premium high gloss, satin or matte wraps (3M, Avery Dennison, TEC, Spezzial)."},
+    {id:"w-part", n:"Partial / custom wrap", sub:"Partial / custom wrap", p:null, plain:true,
+     d:"Customize specific elements like the roof, hood, mirrors or spoiler for a unique style."},
+    {id:"w-chrome", n:"Chrome delete", sub:"Chrome dechrome", p:null, plain:true,
+     d:"Cover all chrome trims (grille, window surrounds) in gloss or satin black."},
+    {id:"w-int", n:"Interior wrapping", sub:"Interior wrap", p:null, plain:true,
+     d:"Restore and modernize the centre console and door inserts with carbon or brushed black finishes."},
+   ], cond:"Wrapping: “starting from” and “on quote” prices — enter the agreed price in the summary. Write the chosen colour / finish in the booking notes."},
+  ]},
+
+ /* ---------- APX Service only (apx:true) — prices on quote: staff enter the agreed price in the summary ---------- */
+ {id:"snct", apx:true, name:"SNCT technical inspection", tag:"APX · Contrôle technique", icon:"clip", sized:false, img:"images/snct.jpg",
+  eyebrow:"Contrôle technique", title:"SNCT Inspection",
+  intro:"We collect the car, take it to the SNCT technical inspection and bring it back — you don't have to move.",
+  groups:[
+   {eyebrow:"APX service", title:"Technical inspection", kind:"cards", items:[
+    {id:"snct", n:"SNCT inspection", sub:"Pickup · inspection · return", p:null, plain:true,
+     ticks:["Pickup of the vehicle at your address","Technical inspection at the SNCT","Quality control after the service","Return of the vehicle"]},
+   ], cond:"SNCT inspection: price on quote — enter the agreed price in the summary."},
+  ]},
+ {id:"tyres", apx:true, name:"Tyre change", tag:"APX · Changement pneu", icon:"tyre", sized:false, img:"images/tyres.jpg",
+  eyebrow:"Changement pneu", title:"Tyre Change",
+  intro:"Seasonal or replacement tyre change, with pickup and return of the vehicle handled by APX.",
+  groups:[
+   {eyebrow:"APX service", title:"Tyre service", kind:"cards", items:[
+    {id:"tyre-change", n:"Tyre change", sub:"Changement pneu", p:null, plain:true,
+     ticks:["Pickup of the vehicle at your address","Tyre change","Quality control after the service","Return of the vehicle"]},
+   ], cond:"Tyre change: price on quote — enter the agreed price in the summary. Note the tyre size / tyres to fit in the booking notes."},
+  ]},
+ {id:"transport", apx:true, name:"Transport & logistics", tag:"APX · Transport", icon:"truck", sized:false, img:"images/transport.jpg",
+  eyebrow:"Logistics", title:"Car Transport",
+  intro:"We move your car wherever it needs to be — to an event or car meet, or to the place you want, such as your holiday destination.",
+  groups:[
+   {eyebrow:"APX service", title:"Transport options", kind:"cards", items:[
+    {id:"tr-event", n:"Event / car meet logistics", sub:"Événements · carmeet", p:null, plain:true,
+     d:"Transport of the vehicle to and from events or car meets, organised by APX."},
+    {id:"tr-dest", n:"Delivery to a chosen destination", sub:"Déplacement de la voiture", p:null, plain:true,
+     d:"We move the car to the place you want — for example your holiday location — and can bring it back."},
+   ], cond:"Transport: price on quote (depends on distance and dates) — enter the agreed price in the summary. The destination goes in the delivery address."},
+   {eyebrow:"Outil de calcul", title:"Calculateur Pick-up", kind:"calc"},
+  ]},
+];
+const BRANDS = {
+  av:  {name:"Auto Ventura", ref:"AV",  desc:"Car detailing studio in Kehlen. Choose a service and book it at the workshop."},
+  apx: {name:"APX by Rivego",  ref:"APX", desc:"VIP service. Choose the requested service — we handle the logistics and the quality control after the service is done."},
+};
+
+const SIZES = [
+ {n:"Small",  d:"City / compact"},
+ {n:"Medium", d:"Sedan / estate"},
+ {n:"Large",  d:"SUV / van"},
+];
+const SLOTS = (()=>{const a=[];for(let m=9*60+30;m<=15*60+15;m+=15)a.push(`${String(m/60|0).padStart(2,"0")}:${String(m%60).padStart(2,"0")}`);return a;})();
+const VAT = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--vat-rate"))||0.17;
+/* ⚠ VAT basis of every list price that is NOT marked vat:"excl" (cleaning, ceramic, paint correction,
+   extras). The price list does not say; they are treated as consumer prices INCLUDING VAT.
+   If they are actually excl. VAT, change "incl" to "excl" here and every price/total updates. */
+const LIST_PRICES_VAT = "incl";
+const VAT_KEY = "av_vat_mode";
+const STORE = "av_bookings_v1";
+const VEHICLE_TYPE = ["small","sedan","suv"];   // values the website sends as vehicle_type
+const DEPOSIT = 0.30;                            // 30% paid as deposit, rest at the desk
+/* Booking step 4 extras (as shown on the website for Pack Gold) — [name, price €, minutes, per panel?] */
+const EXTRAS = [
+ ["Exterior ceramic plastic parts",100,90],["Ceramic protection tyres",40,30],
+ ["Scratch removal (per panel)",80,30,true],["Interior ceramic",120,30],
+ ["Basic interior protection",45,30],["Paint decontamination",70,55],
+ ["Engine clean top/bottom",110,55],["Chassis washed",90,30],
+ ["Seats washed",70,30],["Ventilation disinfection",60,45],
+ ["Engine detailed top",60,55],["Ozone treatment",80,60],
+];
+const MAKES = ["Abarth","Alfa Romeo","Alpina","Alpine","Aston Martin","Audi","Bentley","BMW","BYD","Cadillac","Chevrolet","Citroën","Cupra","Dacia","DS","Ferrari","Fiat","Ford","Genesis","Honda","Hyundai","Jaguar","Jeep","Kia","Lamborghini","Land Rover","Lexus","Lotus","Lynk & Co","Maserati","Mazda","McLaren","Mercedes-Benz","MG","Mini","Mitsubishi","Nissan","Opel","Peugeot","Polestar","Porsche","Renault","Rolls-Royce","Seat","Škoda","Smart","Subaru","Suzuki","Tesla","Toyota","Volkswagen","Volvo"];
+
+/* ---------- icons ---------- */
+const I = {
+ sparkle:'<path d="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9z"/><path d="M18.5 14.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/>',
+ shieldCheck:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+ shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+ hammer:'<path d="M4 20l9.5-9.5"/><path d="M12.5 4.5l2-2 7 7-2 2z"/><path d="M11 6l7 7"/>',
+ drops:'<path d="M8 16a4 4 0 0 1-4-4c0-3 4-7.5 4-7.5s4 4.5 4 7.5a4 4 0 0 1-4 4z"/><path d="M17 21a3.5 3.5 0 0 1-3.5-3.5c0-2.5 3.5-6 3.5-6s3.5 3.5 3.5 6A3.5 3.5 0 0 1 17 21z"/>',
+ check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+ back:'<path d="M15 5l-7 7 7 7"/>',
+ arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ x:'<path d="M6 6l12 12M18 6L6 18"/>',
+ star:'<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
+ cal:'<rect x="3.5" y="5" width="17" height="15.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+ clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+ pin:'<path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.3-6 8-6s6.8 2 8 6"/>',
+ car:'<path d="M3 16v-3.5l2.2-5A2 2 0 0 1 7 6.3h10a2 2 0 0 1 1.8 1.2l2.2 5V16"/><path d="M3 12.5h18"/><circle cx="7" cy="16.5" r="1.8"/><circle cx="17" cy="16.5" r="1.8"/>',
+ doc:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
+ note:'<path d="M4 5h16v11H9l-5 4z"/>',
+ list:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
+ copy:'<rect x="8" y="8" width="12" height="12"/><path d="M16 8V4H4v12h4"/>',
+ clip:'<rect x="5.5" y="4" width="13" height="17"/><path d="M9 4V2.5h6V4M9 12.5l2 2 4-4.5"/>',
+ tyre:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v5.3M12 15.2v5.3M3.5 12h5.3M15.2 12h5.3"/>',
+ truck:'<path d="M2 6h11v10H2zM13 9h4.5l3.5 3.5V16h-8"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',
+ crown:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>',
+ wa:'<path d="M4 20l1.3-4A8 8 0 1 1 8.5 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8c-.8-.4-1.5-1.1-1.9-1.9l.8-1-1-2z"/>',
+};
+const ic = (n,sw=1.8)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${I[n]}</svg>`;
+const CARS = [
+ `<svg viewBox="0 0 120 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M22 44h-8v-11q2-14 16-17h30q11 0 18 9l6 7q11 2 13 9v3h-10"/><path d="M38 44h30"/><path d="M34 18v13h42l-9-11"/><path d="M55 17v14"/><circle cx="30" cy="44" r="8"/><circle cx="84" cy="44" r="8"/></svg>`,
+ `<svg viewBox="0 0 140 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M18 44H8v-9q1-6 14-8l18-11q5-3 13-3h26q9 0 17 8l10 6q22 2 24 10v7h-12"/><path d="M38 44h56"/><path d="M44 26l12-9h16v10zM78 17h4q7 0 13 9H78z"/><circle cx="28" cy="44" r="9"/><circle cx="106" cy="44" r="9"/></svg>`,
+ `<svg viewBox="0 0 130 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M18 44H8V14q0-5 5-5h74q5 0 7 4l8 13q20 2 21 9v9h-11"/><path d="M40 44h48"/><path d="M16 14h22v13H16zM44 14h22v13H44zM72 14h14l7 13H72z"/><circle cx="29" cy="44" r="10"/><circle cx="99" cy="44" r="10"/></svg>`,
+];
+
+/* ---------- helpers ---------- */
+const $ = id=>document.getElementById(id);
+const esc = s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = v=>"€"+Number(v).toLocaleString("fr-LU",{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2});
+const two = t=>{const w=String(t).split(" ");const l=w.pop();return esc(w.join(" "))+(w.length?" ":"")+`<span class="y">${esc(l)}</span>`;};
+const ymd = d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const fromYmd = s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d);};
+const longDate = s=>fromYmd(s).toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+const cat = id=>CATS.find(c=>c.id===id);
+const find = (cid,iid)=>{const c=cat(cid);for(const g of c.groups){const it=g.items.find(i=>i.id===iid);if(it)return {c,g,it};}};
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),1600);}
+
+/* ---------- state ---------- */
+const blankForm = ()=>({pickup:"",dropoff:"",sameReturn:true,first:"",last:"",phone:"",email:"",make:"",model:"",plate:"",notes:"",staff:"",invoice:false,company:"",vatno:"",street:"",number:"",apt:"",city:"",zip:""});
+const blankOrder = ()=>({basket:[], form:blankForm(), date:null, time:null, errors:{}, vmode:null, extras:{}, promo:"", terms:false, depositPaid:false, size:null});
+const st = {brand:null, billing:"m", lastBooking:null, vatMode:localStorage.getItem(VAT_KEY)==="excl"?"excl":"incl", ...blankOrder()};
+const nav = [{v:"brand"}];
+
+function listPrice(it){
+  if(it.plan) return it.plan[st.billing];
+  if(it.p==null) return null;
+  return Array.isArray(it.p) ? it.p[st.size??0] : it.p;
+}
+function unitOf(it){ return it.plan ? (st.billing==="m"?"/ month":"/ year") : (it.u||""); }
+function sameAllSizes(it){ return !it.plan && it.p!=null && !Array.isArray(it.p); }
+const entryKey=(cid,iid)=>cid+":"+iid;
+const inBasket=(cid,iid)=>st.basket.find(e=>e.key===entryKey(cid,iid));
+const hasAgreed=e=>e.agreed!=="" && e.agreed!=null && !isNaN(+e.agreed);
+const r2 = v=>Math.round(v*100)/100;
+const basisOf = it=>it.vat||LIST_PRICES_VAT;              // "incl" | "excl"
+const netOf   = (v,b)=> b==="excl" ? v : v/(1+VAT);
+const grossOf = (v,b)=> b==="excl" ? v*(1+VAT) : v;
+const shownP  = (v,b)=> r2(st.vatMode==="incl" ? grossOf(v,b) : netOf(v,b));   // price in the chosen display mode
+const vatTag  = ()=> st.vatMode==="incl" ? "incl. VAT" : "excl. VAT";
+// native value + its VAT basis (an agreed price is entered in the display mode active at the time)
+function entryVal(e){ const it=find(e.cid,e.iid).it;
+  return hasAgreed(e) ? {v:+e.agreed, b:e.agreedBasis||basisOf(it)} : {v:listPrice(it), b:basisOf(it)}; }
+function entryPrice(e){ const {v,b}=entryVal(e); return v==null?null:shownP(v,b); }
+function extrasList(){ return Object.entries(st.extras).map(([i,q])=>{const sum=EXTRAS[i][1]*q, b=LIST_PRICES_VAT;
+  return {n:EXTRAS[i][0],p:EXTRAS[i][1],min:EXTRAS[i][2],qty:q,sum,net:r2(netOf(sum,b)),gross:r2(grossOf(sum,b))};}); }
+function totals(){
+  let net=0, gross=0, open=0, from=false;
+  st.basket.forEach(e=>{
+    const {it}=find(e.cid,e.iid), {v,b}=entryVal(e);
+    if(v==null){open++;return;}
+    if(it.from && !hasAgreed(e)) from=true;
+    net+=netOf(v,b); gross+=grossOf(v,b);
+  });
+  extrasList().forEach(x=>{net+=x.net; gross+=x.gross;});
+  net=r2(net); gross=r2(gross);
+  const deposit=r2(gross*DEPOSIT);
+  return {net, vat:r2(gross-net), gross, shown:st.vatMode==="incl"?gross:net, deposit, remaining:r2(gross-deposit), open, from};
+}
+function toggleItem(cid,iid){
+  const k=entryKey(cid,iid), i=st.basket.findIndex(e=>e.key===k);
+  if(i>=0) st.basket.splice(i,1); else { st.basket.push({key:k,cid,iid,agreed:""}); toast("Added to order"); }
+  show(false);
+}
+function ticksFor(it){ return (it.ticks||[]).filter(t=>typeof t==="string"||!t.only||t.only.includes(st.size??0)).map(t=>typeof t==="string"?t:t.t); }
+
+/* ---------- navigation (works with the phone's back button) ---------- */
+function go(v,extra={}){ nav.push({v,...extra}); history.pushState({n:nav.length},""); show(); }
+function replace(v,extra={}){ nav[nav.length-1]={v,...extra}; show(); }
+function home(){ nav.length=0; nav.push({v:"brand"}); if(st.brand) nav.push({v:"home"}); history.pushState({n:nav.length},""); show(); }
+function chooseBrand(br){
+  if(st.brand && st.brand!==br && st.basket.length){ Object.assign(st,blankOrder()); toast("New order started"); }
+  st.brand=br; nav.length=1; nav[0]={v:"brand"}; go("home");
+}
+const isApx = ()=>st.brand==="apx";
+window.addEventListener("popstate",()=>{ if(nav.length>1) nav.pop(); show(); });
+history.replaceState({n:1},"");
+
+function openCat(cid){
+  const c=cat(cid);
+  if(c.sized && st.size==null) go("size",{cat:cid}); else go("cat",{cat:cid});
+}
+
+/* ---------- views ---------- */
+function vBrand(){
+  const avCats=CATS.filter(c=>!c.apx), apxNew=CATS.filter(c=>c.apx);
+  return `<div class="wrap fade" style="padding-top:30px">
+   <div class="eyebrow">Choose the service</div>
+   <h1 class="h1">New <span class="y">Order</span></h1>
+   <p class="cap">Who is the order for?</p>
+   <div class="brands">
+    <button class="brand" data-brand="av">
+      <span class="bg">${ic("sparkle",1)}</span>
+      <span class="bn">Auto <span class="y">Ventura</span></span>
+      <span class="bd">${esc(BRANDS.av.desc)}</span>
+      <ul>${avCats.map(c=>`<li>${esc(c.name)}</li>`).join("")}</ul>
+      <span class="go">Start ${ic("arrow",2.2)}</span>
+    </button>
+    <button class="brand apx" data-brand="apx">
+      <span class="bg">${ic("crown",1)}</span>
+      <span class="vip">VIP</span>
+      <span class="bn">APX <small>by Rivego</small></span>
+      <span class="bd">${esc(BRANDS.apx.desc)}</span>
+      <ul>${avCats.map(c=>`<li>${esc(c.name)}</li>`).join("")}${apxNew.map(c=>`<li class="new">${esc(c.name)}</li>`).join("")}</ul>
+      <span class="go">Start ${ic("arrow",2.2)}</span>
+    </button>
+   </div>
+  </div>`;
+}
+function vHome(){
+  const now=new Date(), xmasOn=now>=new Date(2026,11,1) && now<=new Date(2026,11,31,23,59);
+  return `<div class="wrap fade">
+   <div class="home-head">
+     <div class="watermark">${isApx()?"APX":"CRAFT"}</div>
+     ${isApx()?`<div class="eyebrow">APX by Rivego · VIP</div>
+       <h1 class="h1">Everything <span class="y">automotive.</span></h1>
+       <p class="lede">${esc(BRANDS.apx.desc)}</p>`
+     :`<div class="eyebrow">Service categories</div>
+       <h1 class="h1">Our <span class="y">Expertise</span></h1>
+       <p class="cap">Choose a service to start a new order.</p>`}
+     <button class="switch-brand" data-act="brands">${ic("back",2.4)} Switch to ${isApx()?"Auto Ventura":"APX by Rivego"}</button>
+   </div>
+   ${xmasOn?`<button class="xmas" data-act="xmas">
+      <span><span class="rb">Christmas offer</span><b style="margin-top:8px">Christmas special pack · 4 in 1</b><small>1–31 December 2026 · polish + 3-yr ceramic + underbody + interior</small></span>
+      <span class="pr">${fmt(shownP(595,"excl"))}<span class="vt" style="text-align:right">${vatTag()}</span></span></button>`:""}
+   <div class="tiles">
+    ${CATS.filter(c=>isApx()||!c.apx).map(c=>`<button class="tile" data-cat="${c.id}" style="background-image:url('${esc(c.img)}')">
+        <span class="ghost">${ic(c.icon,1)}</span>
+        <span class="ic">${ic(c.icon)}</span>
+        <span class="tag">${esc(c.tag)}</span>
+        <span class="nm">${esc(c.name)}</span>
+        <span class="vw">VIEW</span>
+      </button>`).join("")}
+   </div>
+  </div>`;
+}
+
+function vSize(cid){
+  return `<div class="picker fade">
+   <button class="icon-btn close" data-act="back" aria-label="Close">${ic("x")}</button>
+   <div class="inner">
+    <div class="eyebrow">Preparation</div>
+    <h1 class="h1">Vehicle <span class="y">Class</span></h1>
+    <p class="cap">Select vehicle size for an exact quote</p>
+    <div class="classes">
+     ${SIZES.map((s,i)=>`<button class="cls" data-size="${i}" data-cat="${cid}">
+        <span class="pic">${CARS[i]}</span>
+        <span class="lab"><span>${s.n}<small>${s.d}</small></span><span class="arr">${ic("arrow")}</span></span>
+      </button>`).join("")}
+    </div>
+    <button class="base-link" data-size="0" data-cat="${cid}">See base prices →</button>
+   </div>
+  </div>`;
+}
+
+function priceBlock(it){
+  const v=listPrice(it);
+  if(v==null) return `<div class="pr-row"><span class="from">Price</span><span class="q">On quote</span></div>`;
+  return `<div class="pr-row">${it.from?'<span class="from">Starting from</span>':""}<b>${fmt(shownP(v,basisOf(it)))}</b>
+    <span class="vx">${vatTag()}</span><span class="u">${esc(unitOf(it))}</span></div>`;
+}
+function card(c,it,k){
+  const sel=!!inBasket(c.id,it.id);
+  const cls=["pk", it.t?"t-"+it.t:"", it.promo?"promo":"", it.plain?"plain":"", sel?"sel":""].join(" ");
+  const tk=ticksFor(it);
+  return `<div class="${cls}">
+    ${it.badge?`<span class="badge">${esc(it.badge)}</span>`:""}
+    <div class="num">#${String(k+1).padStart(2,"0")}</div>
+    <div class="nm">${esc(it.n)}</div>
+    ${it.sub?`<div class="sub">${esc(it.sub)}</div>`:""}
+    ${priceBlock(it)}
+    ${tk.length||it.base?`<ul class="ticks">
+      ${it.base?`<li class="base">${ic("check",2.4)}${esc(it.base)}</li>`:""}
+      ${tk.map(t=>`<li>${ic("check",2.4)}${esc(t)}</li>`).join("")}
+    </ul>`:`<p class="desc">${esc(it.d||"")}</p>`}
+    <div class="pick"><button data-item="${it.id}" data-cat="${c.id}">${sel?ic("check",2.4)+"Selected":"Select "+ic("arrow",2.2)}</button></div>
+  </div>`;
+}
+function row(c,it){
+  const sel=!!inBasket(c.id,it.id), v=listPrice(it);
+  return `<button class="rw ${sel?"sel":""}" data-item="${it.id}" data-cat="${c.id}">
+    <span class="st">${ic(sel?"check":"star",sel?2.4:1.8)}</span>
+    <span class="tx"><b>${esc(it.n)}${Array.isArray(it.p)?" "+SIZES[st.size??0].n:""}</b>${it.d?`<small>${esc(it.d)}</small>`:""}</span>
+    <span class="pz"><b>${v==null?"Quote":fmt(shownP(v,basisOf(it)))}</b><small>${esc(it.u==="Base rate"?"Base rate":sameAllSizes(it)?"All sizes":unitOf(it))}</small>${v==null?"":`<span class="vt">${vatTag()}</span>`}</span>
+    <span class="plus">${ic(sel?"check":"plus",2.4)}</span>
+  </button>`;
+}
+function sizeSeg(){
+  return `<div class="seg">${SIZES.map((s,i)=>`<button data-setsize="${i}" class="${(st.size??0)===i?"on":""}">${s.n}</button>`).join("")}</div>`;
+}
+function vCat(cid){
+  const c=cat(cid);
+  return `<div class="fade">
+   <div class="hero"><div class="wrap">
+     <div class="eyebrow">${esc(c.eyebrow)}</div>
+     <h1 class="h1">${two(c.title)}</h1>
+     ${c.intro?`<p>${esc(c.intro)}</p>`:""}
+   </div></div>
+   ${c.sized?`<div class="wrap sizebar"><div><div class="lbl">Vehicle class</div><div class="szn" style="font-weight:900;text-transform:uppercase;margin-top:4px">${SIZES[st.size??0].n} <span style="color:var(--muted);font-size:11px;font-weight:700">· ${SIZES[st.size??0].d}</span></div></div>${sizeSeg()}</div>`:""}
+   <div class="wrap">
+   ${c.groups.map(g=>`<section class="sec">
+      <div class="sec-head"><div><div class="eyebrow">${esc(g.eyebrow)}</div><h2 class="h2">${two(g.title)}</h2>
+        ${g.intro?`<p style="font-size:13px;color:var(--muted);margin-top:10px">${esc(g.intro)}</p>`:""}</div>
+        ${g.billing?`<div class="seg white" style="margin-left:auto"><button data-bill="m" class="${st.billing==="m"?"on":""}">Monthly</button><button data-bill="y" class="${st.billing==="y"?"on":""}">Yearly<span class="save">SAVE</span></button></div>`:""}
+      </div>
+      ${g.notice?`<div class="notice"><span class="y">ⓘ</span><div><b>${esc(g.notice[0])}</b>${esc(g.notice[1])}</div></div>`:""}
+      ${g.kind==="rows"
+        ? `<div class="rows">${g.items.map(it=>row(c,it)).join("")}</div>`
+        : g.kind==="calc"
+        ? `<div class="rows"><button class="rw" data-act="pickupcalc"><span class="st">${ic("doc")}</span><span class="tx"><b>Ouvrir le calculateur</b><small>Calculez les frais d'une mission pick-up : trajet, conduite, attente et retour</small></span><span class="plus">${ic("arrow")}</span></button></div>`
+        : `<div class="cards">${g.items.map((it,k)=>card(c,it,k)).join("")}</div>`}
+    </section>`).join("")}
+   </div>
+  </div>`;
+}
+
+function conditions(){
+  const set=new Set();
+  st.basket.forEach(e=>{const {g,it}=find(e.cid,e.iid); if(it.cond)set.add(it.cond); if(g.cond)set.add(g.cond);});
+  const c=[...set];
+  if(isApx()) c.unshift("APX by Rivego (VIP): we handle the logistics — pickup and return of the vehicle — and the quality control after the service is done.");
+  if(st.basket.some(e=>Array.isArray(find(e.cid,e.iid).it.p)))
+    c.unshift(`Prices for a ${SIZES[st.size??0].n.toLowerCase()} vehicle (${SIZES[st.size??0].d.toLowerCase()}).`);
+  c.push("VAT: Luxembourg VAT is 17%. Christmas pack, PPF and wrapping are priced excl. VAT (HTVA); all other prices on the list include VAT. Totals are given both excl. and incl. VAT; the deposit and the amount due at the desk are incl. VAT.");
+  c.push(isApx()?"A 30% deposit is paid when booking; the rest is paid when the vehicle is delivered back.":"A 30% deposit is paid when booking; the rest is paid at the desk.");
+  return c;
+}
+function totalsHtml(T){
+  const row=(label,val,on)=>`<div class="tot ${on?"big":""}"><span>${label}</span><span>${val}</span></div>`;
+  const f=T.from?" (from)":"";
+  return `<div style="margin-top:8px">
+   ${st.vatMode==="excl"
+     ? row("Total excl. VAT"+f,fmt(T.net),true)+row("VAT 17%","+ "+fmt(T.vat))+row("Total incl. VAT"+f,fmt(T.gross))
+     : row("Total excl. VAT"+f,fmt(T.net))+row("VAT 17%","+ "+fmt(T.vat))+row("Total incl. VAT"+f,fmt(T.gross),true)}
+   ${T.open?`<div class="tot"><span class="y">+ ${T.open} service${T.open>1?"s":""} on quote</span><span></span></div>`:""}</div>`;
+}
+function vSummary(){
+  if(!st.basket.length) return `<div class="wrap fade" style="padding-top:40px">
+    <div class="eyebrow">Your order</div><h1 class="h1">Order <span class="y">Summary</span></h1>
+    <p class="cap">No service selected yet.</p><button class="btn" style="margin-top:24px" data-act="home">Choose a service ${ic("arrow",2.2)}</button></div>`;
+  const T=totals();
+  const anySized=st.basket.some(e=>Array.isArray(find(e.cid,e.iid).it.p));
+  return `<div class="wrap fade" style="padding-top:30px">
+   <div class="eyebrow">Your order</div>
+   <h1 class="h1">Order <span class="y">Summary</span></h1>
+   ${anySized?`<div class="vchip"><span class="lbl">Vehicle class</span>${sizeSeg()}</div>`:""}
+
+   <div class="panel">
+    <div class="panel-t">${ic("list")}Services</div>
+    ${st.basket.map(e=>{
+      const {c,it}=find(e.cid,e.iid), lp=listPrice(it), needs=it.from||lp==null, tk=ticksFor(it), shown=entryPrice(e), agB=hasAgreed(e)?e.agreedBasis:st.vatMode;
+      return `<div class="ln">
+       <div class="ln-top">
+        <div class="tx"><b>${esc(it.n)}</b><small>${esc(c.name)}${c.sized&&Array.isArray(it.p)?" · "+SIZES[st.size??0].n:""} · ${esc(unitOf(it)||(it.from?"Starting from":"On quote"))}</small></div>
+        <div class="pp">${shown==null?'<span class="y" style="font-style:italic">Quote</span>':(it.from&&!hasAgreed(e)?'<span style="font-size:10px;color:var(--muted)">from </span>':"")+fmt(shown)}
+          ${shown==null?"":`<small>${vatTag().toUpperCase()}</small>`}</div>
+        <button class="rm" data-rm="${e.key}" aria-label="Remove">${ic("x",2.2)}</button>
+       </div>
+       ${needs?`<label class="agreed"><span>Agreed price (${agB==="incl"?"incl.":"excl."} VAT)</span><input inputmode="decimal" placeholder="${lp==null?"€":shownP(lp,basisOf(it))}" value="${esc(e.agreed)}" data-agree="${e.key}"></label>`:""}
+       ${tk.length||it.base?`<details><summary>What's included</summary><ul class="ticks">${it.base?`<li class="base">${ic("check",2.4)}${esc(it.base)}</li>`:""}${tk.map(t=>`<li>${ic("check",2.4)}${esc(t)}</li>`).join("")}</ul></details>`:(it.d?`<p style="font-size:12px;color:var(--muted);margin-top:8px">${esc(it.d)}</p>`:"")}
+      </div>`;}).join("")}
+    <div id="totals">${totalsHtml(T)}</div>
+   </div>
+
+   <div class="panel">
+    <div class="panel-t">${ic("doc")}Conditions</div>
+    <ul class="conds">${conditions().map(c=>`<li>${esc(c)}</li>`).join("")}</ul>
+   </div>
+
+   <div class="actions">
+    <button class="btn ghost" data-act="home">${ic("plus",2.2)} Add</button>
+    <button class="btn" data-act="checkout">Checkout ${ic("arrow",2.2)}</button>
+   </div>
+  </div>`;
+}
+
+function bookings(){ try{return JSON.parse(localStorage.getItem(STORE))||[];}catch{return [];} }
+function saveBookings(a){ localStorage.setItem(STORE,JSON.stringify(a)); }
+
+const WZ=["Date & time","Vehicle","Customer info","Extras","Summary"];
+function vCheckout(step){
+  if(!st.basket.length) return vSummary();
+  const f=st.form, er=st.errors, T=totals();
+  const fld=(k,label,req,type="text",ph="",full=false,extra="")=>`<label class="fld ${full?"full":""} ${er[k]?"err":""}"><span class="lbl">${label}${req?' <span class="req">*</span>':""}</span>
+     <input type="${type}" data-f="${k}" value="${esc(f[k])}" placeholder="${esc(ph)}" autocomplete="off" ${extra}></label>`;
+  let body="";
+
+  if(step===1){
+    const today=new Date(); today.setHours(0,0,0,0);
+    const days=[...Array(42)].map((_,i)=>{const d=new Date(today);d.setDate(d.getDate()+i);return d;});
+    const all=bookings(), bookedDays=new Set(all.map(b=>b.date)), taken=new Set(all.filter(b=>b.date===st.date).map(b=>b.time));
+    const monthLabel=(st.date?fromYmd(st.date):today).toLocaleDateString("en-GB",{month:"long",year:"numeric"});
+    body=(isApx()?`<div class="panel" id="addrPanel"><div class="panel-t">${ic("truck")}APX logistics <span class="y">*</span></div>
+       <div class="fields">
+        ${fld("pickup","Pickup address",true,"text","Street, number, town",true)}
+        <button class="switch full" data-act="sameReturn"><span class="tx"><b>Return to the same address</b><small>Turn off for a different delivery address / destination</small></span><span class="tg ${f.sameReturn?"on":""}"></span></button>
+        ${f.sameReturn?"":fld("dropoff","Delivery address / destination",true,"text","e.g. hotel, event venue, holiday address",true)}
+       </div></div>`
+     :`<div class="panel"><div class="panel-t">${ic("pin")}Localisation <span class="y">*</span></div>
+       <div class="loc">${ic("pin")}<div><b>Kehlen</b><small>9, rue d'Olm · 8281 Kehlen</small></div><span class="ck">${ic("check",2.4)}</span></div></div>`)+`
+     <div class="panel" id="datePanel"><div class="panel-t">${ic("cal")}Select a date <span class="y">*</span></div>
+       <div class="month"><span>${esc(monthLabel)}</span></div>
+       <div class="days">${days.map(d=>{const k=ymd(d),off=!isApx()&&(d.getDay()===0||d.getDay()===1);
+          return `<button class="day ${off?"off":""} ${st.date===k?"on":""} ${bookedDays.has(k)?"has":""}" data-date="${k}"><b>${d.getDate()}</b><small>${d.toLocaleDateString("en-GB",{weekday:"short"}).slice(0,2).toUpperCase()}</small><span class="dot"></span></button>`;}).join("")}</div>
+       <p class="empty-msg" style="padding-bottom:0">${isApx()?"APX: every day available.":"Sundays and Mondays: no availability."}</p>
+       ${er.date?`<div class="err-msg">Pick a date.</div>`:""}</div>
+     <div class="panel" id="timePanel"><div class="panel-t">${ic("clock")}${isApx()?"Pickup time":"Select a time slot"} <span class="y">*</span></div>
+       ${st.date?`<div class="slots">${SLOTS.map(s=>`<button class="slot ${st.time===s?"on":""} ${taken.has(s)?"taken":""}" data-time="${s}">${s}</button>`).join("")}</div>
+         ${taken.size?`<p class="empty-msg" style="padding-bottom:0">Crossed-out slots already have a booking.</p>`:""}`
+        :`<p class="empty-msg">Please select a date first</p>`}
+       ${er.time?`<div class="err-msg">Pick a time slot.</div>`:""}</div>`;
+  }
+
+  if(step===2){
+    body=`<div class="panel"><div class="panel-t">${ic("car")}Your vehicle</div>
+      ${st.vmode==="id"?`<div class="fields">
+          ${fld("make","Make",true,"text","Brand",false,'list="makes"')}
+          ${fld("model","Model",true,"text","Model")}
+          ${fld("plate","Licence plate",false)}
+        </div><datalist id="makes">${MAKES.map(m=>`<option value="${esc(m)}">`).join("")}</datalist>
+        <button class="clear-link" data-act="vclear">Change / clear selection</button>`
+      :`<div class="choices">
+          <button class="choice ${st.vmode==="none"?"on":""}" data-vmode="none"><span class="ci">${ic("user")}</span><b>Schedule without vehicle</b><small>Continue without details now</small></button>
+          <button class="choice" data-vmode="id"><span class="ci">${ic("car")}</span><b>Identify vehicle</b><small>Provide make / model</small></button>
+        </div>${st.vmode==="none"?`<p class="empty-msg" style="padding-bottom:0">No vehicle selected</p>`:""}`}
+    </div>`;
+  }
+
+  if(step===3){
+    body=`<div class="panel" id="clientPanel"><div class="panel-t">${ic("user")}3. Customer info</div>
+       <div class="fields">
+        ${fld("first","First name",true)}${fld("last","Last name",true)}
+        ${fld("email","Email address",true,"email")}${fld("phone","Phone number",true,"tel","+352 …")}
+       </div></div>
+     <div class="panel">
+       <button class="switch" data-act="invoice"><span class="panel-t" style="margin:0">${ic("doc")}</span>
+         <span class="tx"><b>Invoice details</b><small>Do you need a professional invoice?</small></span><span class="tg ${f.invoice?"on":""}"></span></button>
+       ${f.invoice?`<div class="fields" style="margin-top:16px">
+          ${fld("company","Company name",false,"text","Enterprise name")}${fld("vatno","SIRET / VAT number",false,"text","Number")}
+          ${fld("street","Street",false,"text","Street name",true)}
+          ${fld("number","Number",false,"text","N°")}${fld("apt","Apartment",false,"text","Apt")}
+          ${fld("zip","ZIP code",false,"text","L-1234")}${fld("city","City",false,"text","City")}
+        </div>`:""}
+     </div>`;
+  }
+
+  if(step===4){
+    body=`<div class="panel"><div class="panel-t">${ic("plus")}Extras <span style="color:var(--muted);letter-spacing:.1em">· optional</span></div>
+      <div class="extras">${EXTRAS.map(([n,p,m,per],i)=>{const q=st.extras[i];return `<div class="ex ${q?"on":""}">
+        <button class="ex-main" data-extra="${i}"><span class="box">${q?ic("check",3):""}</span><b>${esc(n)}</b>
+          <span class="ep"><b>+${fmt(shownP(p,LIST_PRICES_VAT))}</b><small>${m} MIN · ${vatTag().toUpperCase()}</small></span></button>
+        ${q&&per?`<div class="qty">Panels <button data-exq="${i}" data-d="-1">−</button><b>${q}</b><button data-exq="${i}" data-d="1">+</button></div>`:""}
+      </div>`;}).join("")}</div></div>`;
+  }
+
+  if(step===5){
+    const ex=extrasList();
+    const veh = st.vmode==="id" && (f.make||f.model) ? `${f.make} ${f.model}`.trim()+(f.plate?" · "+f.plate:"") : "—";
+    body=`<div class="panel"><div class="eyebrow" style="margin-bottom:8px">Summary</div>
+      ${st.basket.map(e=>{const {it}=find(e.cid,e.iid),v=entryPrice(e);
+        return `<div class="sm"><span>${esc(it.n)}${it.plan?(st.billing==="m"?" · monthly":" · yearly"):""}</span><span>${v==null?"On quote":(it.from&&!hasAgreed(e)?"from ":"")+fmt(v)+" "+vatTag()}</span></div>`;}).join("")}
+      ${ex.map(x=>`<div class="sm"><span>+ ${esc(x.n)}${x.qty>1?" ×"+x.qty:""}</span><span>${fmt(st.vatMode==="incl"?x.gross:x.net)} ${vatTag()}</span></div>`).join("")}
+      ${st.basket.some(e=>Array.isArray(find(e.cid,e.iid).it.p))?`<div class="sm"><span>Vehicle class</span><span>${SIZES[st.size??0].n}</span></div>`:""}
+      <div class="sm"><span>Date</span><span>${esc(fromYmd(st.date).toLocaleDateString("fr-LU"))}</span></div>
+      <div class="sm"><span>Time</span><span>${esc(st.time)}</span></div>
+      ${isApx()?`<div class="sm"><span>Service</span><span>APX by Rivego · VIP</span></div>
+        <div class="sm"><span>Pickup</span><span>${esc(f.pickup)}</span></div>
+        <div class="sm"><span>Delivery</span><span>${esc(f.sameReturn?"Same address":f.dropoff)}</span></div>`
+      :`<div class="sm"><span>Location</span><span>Kehlen</span></div>`}
+      <div class="sm"><span>Vehicle</span><span>${esc(veh)}</span></div>
+      <div class="sm"><span>Customer</span><span>${esc(f.first)} ${esc(f.last)}</span></div>
+      <div class="sm"><span>Total excl. VAT${T.from?" (from)":""}</span><span>${fmt(T.net)}</span></div>
+      <div class="sm"><span>VAT 17%</span><span>+ ${fmt(T.vat)}</span></div>
+      <div class="sm"><span>Total price incl. VAT${T.from?" (from)":""}</span><span>${fmt(T.gross)}${T.open?` + ${T.open} on quote`:""}</span></div>
+      <div class="sm big"><span>Pay now<span class="dep">(30% deposit · incl. VAT)</span></span><span>${fmt(T.deposit)}</span></div>
+      <div class="sm" style="border-bottom:0"><span>${isApx()?"Remaining on delivery":"Remaining at the desk"} (incl. VAT)</span><span>${fmt(T.remaining)}</span></div>
+      <button class="switch" data-act="deposit" style="margin-top:12px;padding-top:14px;border-top:1px solid var(--line)">
+        <span class="tx"><b>Deposit received</b><small>Tick when the 30% has been paid</small></span><span class="tg ${st.depositPaid?"on":""}"></span></button>
+    </div>
+    <div class="panel"><div class="panel-t">${ic("star")}Promo code</div>
+      <div class="promo"><input id="promoIn" value="${esc(st.promo)}" placeholder="Enter promo code"><button data-act="promo">Apply</button></div></div>
+    <div class="panel"><div class="panel-t">${ic("note")}Notes</div><div class="fields">
+      <label class="fld full"><span class="lbl">Anything else we should know?</span><textarea data-f="notes" placeholder="Colour / finish chosen, pets, smoke, stains…">${esc(f.notes)}</textarea></label>
+      ${fld("staff","Booked by (employee)",false)}</div></div>
+    <div class="panel" id="termsPanel"><div class="panel-t">${ic("shield")}Terms & conditions <span class="y">*</span></div>
+      <button class="chk ${st.terms?"on":""} ${er.terms?"err":""}" data-act="terms"><span class="box">${st.terms?ic("check",3):""}</span>
+        <span><b>The client accepts the terms and conditions</b><small>Terms of Service, Cookie Policy and Legal Notice.</small></span></button></div>`;
+  }
+
+  return `<div class="wrap fade wzhead" style="padding-top:30px">
+   <div class="eyebrow">${esc(BRANDS[st.brand||"av"].name)}</div>
+   <h1 class="h1">Scheduling</h1>
+   <p class="cap">Date, time & personal data</p>
+   <div class="wz"><div class="wz-track"><i style="width:${(step-1)/4*100}%"></i></div>
+     <div class="wz-steps">${WZ.map((t,i)=>`<div class="${i+1<step?"done":i+1===step?"on":""}"><span>${i+1<step?"✓":i+1}</span>${t}</div>`).join("")}</div></div>
+   ${body}
+   <div class="wz-nav ${step===1?"single":""}">
+     ${step>1?`<button class="btn ghost" data-act="back">${ic("back",2.2)} ${step===5?"Previous":"Back"}</button>`:""}
+     ${step<5?`<button class="btn" data-wnext="${step}">Next ${ic("arrow",2.2)}</button>`
+             :`<button class="btn ${st.terms?"":"dim"}" data-act="confirm">Confirm booking ${ic("arrow",2.2)}</button>`}
+   </div>
+  </div>`;
+}
+
+function validate(step){
+  const f=st.form, er={};
+  if(step===1){ if(!st.date) er.date=1; if(!st.time) er.time=1;
+    if(isApx()){ if(!f.pickup.trim()) er.pickup=1; if(!f.sameReturn && !f.dropoff.trim()) er.dropoff=1; } }
+  if(step===2 && st.vmode==="id"){ if(!f.make.trim()) er.make=1; if(!f.model.trim()) er.model=1; }
+  if(step===3){ ["first","last","email","phone"].forEach(k=>{ if(!f[k].trim()) er[k]=1; });
+    if(f.email.trim() && !/^\S+@\S+\.\S+$/.test(f.email.trim())) er.email=1; }
+  if(step===5 && !st.terms) er.terms=1;
+  st.errors=er;
+  if(Object.keys(er).length){
+    show(false);
+    const target=(er.pickup||er.dropoff)?"addrPanel":er.date?"datePanel":er.time?"timePanel":er.terms?"termsPanel":null;
+    if(target) $(target).scrollIntoView({behavior:"smooth",block:"start"});
+    toast(er.terms?"The client must accept the terms":"Please complete the required fields");
+    return false;
+  }
+  return true;
+}
+
+const bTot=b=>({net:b.totals.net??null, vat:b.totals.vat??b.totals.vatAdd??null, gross:b.totals.gross??b.totals.incl, deposit:b.totals.deposit, remaining:b.totals.remaining, open:b.totals.open, from:b.totals.from});
+const iGross=i=>i.gross??i.price;
+function bookingText(b){
+  const T=bTot(b);
+  const lines=b.items.map(i=>`• ${i.n} — ${iGross(i)==null?"on quote":(i.from?"from ":"")+fmt(iGross(i))+" incl. VAT"}`)
+    .concat((b.extras||[]).map(x=>`+ ${x.n}${x.qty>1?" ×"+x.qty:""} — ${fmt(x.gross??x.sum)} incl. VAT`)).join("\n");
+  const apx=b.brand==="apx";
+  return `${apx?"APX by Rivego (VIP)":"Auto Ventura"} — booking ${b.ref}
+${longDate(b.date)} at ${b.time}${apx?" (pickup)":""}
+${apx?`Pickup: ${b.pickup}\nDelivery: ${b.dropoff}\nAPX handles the logistics and the quality control after the service.`:"Auto Ventura Kehlen, 9 rue d'Olm, L-8281 Kehlen"}
+
+Client: ${b.client.first} ${b.client.last}${b.vehicle?"\nVehicle: "+b.vehicle:""}
+
+${lines}
+
+${T.net!=null?`Total excl. VAT: ${T.from?"from ":""}${fmt(T.net)}\nVAT 17%: ${fmt(T.vat)}\n`:""}Total incl. VAT: ${T.from?"from ":""}${fmt(T.gross)}${T.open?` + ${T.open} on quote`:""}
+Deposit (30%, incl. VAT): ${fmt(T.deposit)}${b.depositPaid?" — received":""}
+${apx?"Remaining on delivery":"Remaining at the desk"} (incl. VAT): ${fmt(T.remaining)}`;
+}
+function vDone(){
+  const b=st.lastBooking; if(!b) return vHome();
+  const phone=(b.client.phone||"").replace(/[^\d]/g,"");
+  return `<div class="wrap fade" style="padding-top:36px">
+   <div class="done-ic">${ic("check",2.4)}</div>
+   <div class="eyebrow">${b.brand==="apx"?"APX by Rivego · ":""}Booking ${esc(b.ref)}</div>
+   <h1 class="h1">Booking <span class="y">Confirmed</span></h1>
+   <div class="panel"><dl class="kv">
+     <dt>Date</dt><dd>${esc(longDate(b.date))} · ${esc(b.time)}${b.brand==="apx"?" (pickup)":""}</dd>
+     ${b.brand==="apx"?`<dt>Pickup</dt><dd>${esc(b.pickup)}</dd><dt>Delivery</dt><dd>${esc(b.dropoff)}</dd>`:`<dt>Location</dt><dd>Kehlen</dd>`}
+     <dt>Client</dt><dd>${esc(b.client.first)} ${esc(b.client.last)}<br>${esc(b.client.phone)}${b.client.email?"<br>"+esc(b.client.email):""}</dd>
+     <dt>Vehicle</dt><dd>${esc(b.vehicle||"—")}${b.size!=null?" · "+SIZES[b.size].n:""}</dd>
+     <dt>Services</dt><dd>${b.items.map(i=>{const v=st.vatMode==="incl"?iGross(i):(i.net??null);return `${esc(i.n)} — <b>${iGross(i)==null?"on quote":(i.from?"from ":"")+(v==null?fmt(iGross(i))+" incl. VAT":fmt(v)+" "+vatTag())}</b>`;}).join("<br>")}
+       ${(b.extras||[]).map(x=>{const v=st.vatMode==="incl"?(x.gross??x.sum):x.net;return `<br>+ ${esc(x.n)}${x.qty>1?" ×"+x.qty:""} — <b>${v==null?fmt(x.sum):fmt(v)+" "+vatTag()}</b>`;}).join("")}</dd>
+     ${bTot(b).net!=null?`<dt>Excl. VAT</dt><dd>${bTot(b).from?"from ":""}${fmt(bTot(b).net)}</dd><dt>VAT 17%</dt><dd>${fmt(bTot(b).vat)}</dd>`:""}
+     <dt>Incl. VAT</dt><dd><b style="font-size:18px">${bTot(b).from?"from ":""}${fmt(bTot(b).gross)}</b>${bTot(b).open?` + ${bTot(b).open} on quote`:""}</dd>
+     <dt>Deposit</dt><dd><b class="y" style="font-size:22px">${fmt(bTot(b).deposit)}</b> <span style="color:var(--muted)">incl. VAT ${b.depositPaid?"· received":"· not yet received"}</span></dd>
+     <dt>${b.brand==="apx"?"On delivery":"At desk"}</dt><dd>${fmt(bTot(b).remaining)} incl. VAT</dd>
+     ${b.promo?`<dt>Promo</dt><dd>${esc(b.promo)}</dd>`:""}
+     ${b.client.invoice&&b.client.company?`<dt>Invoice</dt><dd>${esc(b.client.company)} ${esc(b.client.vatno)}<br>${esc(b.client.street)} ${esc(b.client.number)}${b.client.apt?" / "+esc(b.client.apt):""}<br>${esc(b.client.zip)} ${esc(b.client.city)}</dd>`:""}
+     ${b.client.notes?`<dt>Notes</dt><dd>${esc(b.client.notes)}</dd>`:""}
+     ${b.client.staff?`<dt>Booked by</dt><dd>${esc(b.client.staff)}</dd>`:""}
+   </dl></div>
+   <div class="panel"><div class="panel-t">${ic("doc")}Conditions</div><ul class="conds">${(b.conditions||[]).map(c=>`<li>${esc(c)}</li>`).join("")}</ul></div>
+   <div style="display:grid;gap:10px;margin-top:18px">
+     ${phone?`<a class="btn wa block" target="_blank" rel="noopener" href="https://wa.me/${phone}?text=${encodeURIComponent(bookingText(b))}">${ic("wa")} Send confirmation on WhatsApp</a>`:""}
+     <button class="btn ghost block" data-act="copy">${ic("copy")} Copy summary</button>
+     <button class="btn block" data-act="new">New order ${ic("arrow",2.2)}</button>
+   </div>
+  </div>`;
+}
+
+function vBookings(){
+  const all=bookings().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+  const today=ymd(new Date());
+  const up=all.filter(b=>b.date>=today), past=all.filter(b=>b.date<today).reverse();
+  const item=b=>`<div class="bk ${b.date<today?"past":""}">
+     <div class="bk-top"><div style="flex:1">
+       <div class="bk-when">${esc(fromYmd(b.date).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"}))} · ${esc(b.time)}<span class="btag ${b.brand==="apx"?"apx":""}">${b.brand==="apx"?"APX":"AV"}</span></div>
+       <div class="bk-who">${esc(b.client.first)} ${esc(b.client.last)}</div>
+       <div class="bk-sv">${b.items.map(i=>esc(i.n)).join(" · ")}${b.vehicle?"<br>"+esc(b.vehicle):""}${b.size!=null?" · "+SIZES[b.size].n:""}${b.depositPaid?" · deposit ✓":""}</div>
+     </div><div class="bk-tot">${fmt(st.vatMode==="incl"||bTot(b).net==null?bTot(b).gross:bTot(b).net)}<span class="vt" style="text-align:right">${bTot(b).net==null?"incl. VAT":vatTag()}</span></div></div>
+     <div class="bk-act">
+       ${b.client.phone?`<a href="tel:${esc(b.client.phone.replace(/\s/g,""))}">Call</a>`:""}
+       <button data-view="${esc(b.ref)}">Details</button>
+       <button data-del="${esc(b.ref)}">Delete</button>
+     </div></div>`;
+  return `<div class="wrap fade" style="padding-top:30px">
+   <div class="eyebrow">Auto Ventura</div>
+   <h1 class="h1">Book<span class="y">ings</span></h1>
+   <p class="cap">Saved on this device</p>
+   ${all.length?"":`<p class="empty-msg" style="padding-top:40px">No bookings yet.</p>`}
+   ${up.length?`<div class="sec" style="padding-top:20px"><div class="lbl">Upcoming · ${up.length}</div>${up.map(item).join("")}</div>`:""}
+   ${past.length?`<div class="sec" style="padding-top:28px"><div class="lbl">Past · ${past.length}</div>${past.map(item).join("")}</div>`:""}
+  </div>`;
+}
+
+/* ---------- pickup calculator ---------- */
+const CALC_KEY='pickup-calc-v1',CALC_DEF={r_km1:0.72,r_km2:0.60,r_h2:89,r_wait:30,r_tva:17};
+const CALC_LEGS=[];
+const CS={legs:[],legN:1,loc_nf:'',loc_nt:'',nType:'ours',nWaitH:1,...CALC_DEF};
+try{const s=JSON.parse(localStorage.getItem(CALC_KEY)||'null');if(s)Object.keys(CALC_DEF).forEach(k=>{if(s[k]!=null)CS[k]=+s[k];});}catch(e){}
+let calcText='';
+const CITIES="Alzingen,49.577,6.168;Bascharage,49.567,5.917;Beaufort,49.836,6.292;Beckerich,49.733,5.883;Beggen,49.638,6.117;Belvaux,49.510,5.925;Bereldange,49.658,6.117;Bertrange,49.612,6.050;Bettembourg,49.518,6.103;Betzdorf,49.683,6.350;Bissen,49.786,6.067;Bonnevoie,49.597,6.138;Boulaide,49.889,5.817;Bourscheid,49.908,6.069;Bous,49.567,6.317;Bridel,49.667,6.083;Canach,49.583,6.283;Capellen,49.644,5.992;Cents,49.613,6.158;Cessange,49.590,6.113;Clausen,49.613,6.143;Clemency,49.592,5.875;Clervaux,50.056,6.028;Colmar-Berg,49.808,6.094;Consdorf,49.779,6.337;Contern,49.583,6.228;Dalheim,49.542,6.258;Diekirch,49.868,6.159;Differdange,49.524,5.891;Dippach,49.586,5.983;Dommeldange,49.633,6.128;Dudelange,49.481,6.087;Echternach,49.812,6.423;Eich,49.628,6.117;Ell,49.764,5.856;Erpeldange-sur-Sûre,49.860,6.115;Esch-sur-Alzette,49.496,5.981;Esch-sur-Sûre,49.911,5.936;Ettelbruck,49.847,6.104;Fentange,49.573,6.157;Findel,49.633,6.200;Fischbach,49.747,6.192;Flaxweiler,49.633,6.342;Foetz,49.533,6.017;Frisange,49.511,6.192;Garnich,49.617,5.950;Gasperich,49.593,6.118;Gonderange,49.700,6.250;Grevenmacher,49.676,6.443;Grund,49.609,6.129;Hamm,49.608,6.168;Heffingen,49.767,6.250;Heisdorf,49.675,6.133;Helmsange,49.650,6.133;Hesperange,49.568,6.149;Hobscheid,49.686,5.922;Hollerich,49.600,6.115;Hosingen,50.017,6.083;Itzig,49.583,6.183;Junglinster,49.710,6.253;Kayl,49.488,6.042;Kehlen,49.669,6.036;Kirchberg,49.627,6.147;Kopstal,49.664,6.075;Lamadelaine,49.560,5.860;Larochette,49.783,6.217;Lenningen,49.592,6.367;Leudelange,49.583,6.066;Limpertsberg,49.620,6.122;Lintgen,49.719,6.136;Livange,49.555,6.133;Lorentzweiler,49.692,6.142;Luxembourg,49.612,6.130;Mamer,49.628,6.023;Manternach,49.717,6.425;Medernach,49.800,6.217;Merl,49.608,6.100;Mersch,49.749,6.107;Mondercange,49.533,6.000;Mondorf-les-Bains,49.505,6.282;Moutfort,49.583,6.250;Muhlenbach,49.618,6.113;Munsbach,49.633,6.267;Neudorf,49.618,6.158;Niederanven,49.652,6.258;Noertzange,49.517,6.050;Nommern,49.786,6.222;Oberkorn,49.530,5.890;Olm,49.650,6.000;Pfaffenthal,49.616,6.133;Pontpierre,49.550,6.000;Pulvermuhl,49.608,6.145;Pétange,49.558,5.881;Reckange-sur-Mess,49.558,6.058;Redange-sur-Attert,49.764,5.889;Reisdorf,49.869,6.261;Remich,49.545,6.367;Rodange,49.547,5.842;Roeser,49.539,6.146;Rollingergrund,49.618,6.108;Roodt-sur-Syre,49.667,6.283;Rumelange,49.461,6.033;Sandweiler,49.615,6.225;Sanem,49.548,5.931;Schifflange,49.508,6.013;Schuttrange,49.617,6.250;Senningen,49.642,6.233;Senningerberg,49.642,6.217;Septfontaines,49.708,5.958;Soleuvre,49.525,5.935;Stadtbredimus,49.564,6.367;Steinfort,49.661,5.919;Steinsel,49.675,6.125;Strassen,49.621,6.070;Syren,49.600,6.267;Troisvierges,50.119,6.000;Useldange,49.769,5.983;Vianden,49.934,6.209;Walferdange,49.658,6.133;Wecker,49.683,6.383;Weiler-la-Tour,49.542,6.200;Weiswampach,50.139,6.075;Wiltz,49.968,5.933;Windhof,49.642,5.950;Winseler,49.958,5.892;Wormeldange,49.611,6.408"
+  .split(";").map(r=>{const p=r.split(",");return{n:p[0],lat:+p[1],lng:+p[2]};});
+function locNorm(s){return s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();}
+function hav(a,b){const R=6371,rad=Math.PI/180,dLat=(b.lat-a.lat)*rad,dLng=(b.lng-a.lng)*rad,
+  x=Math.sin(dLat/2)**2+Math.cos(a.lat*rad)*Math.cos(b.lat*rad)*Math.sin(dLng/2)**2;return R*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));}
+function estMin(km){return Math.round(km<=5?km/30*60:(5/30+(km-5)/55)*60);}
+let addingLeg=false;
+async function addLeg(){
+  if(addingLeg)return;addingLeg=true;
+  try{
+    if(CS.nType==='wait'){
+      const h=pv(CS.nWaitH)||1;
+      CS.legs.push({id:CS.legN++,t:'wait',h});
+      CS.nWaitH=1;show(false);return;
+    }
+    const fn=CS.loc_nf,tn=CS.loc_nt;
+    if(!fn||!tn){toast("Sélectionnez départ et arrivée");return;}
+    const fa=CITIES.find(c=>c.n===fn),fb=CITIES.find(c=>c.n===tn);
+    let km=0,min=0;
+    if(fa&&fb){
+      try{
+        const r=await fetch('https://router.project-osrm.org/route/v1/driving/'+fa.lng+','+fa.lat+';'+fb.lng+','+fb.lat+'?overview=false');
+        const j=await r.json();
+        if(j.code==='Ok'&&j.routes[0]){km=Math.round(j.routes[0].distance/100)/10;min=Math.round(j.routes[0].duration/60);}
+        else{km=Math.round(hav(fa,fb)*13)/10;min=estMin(km);}
+      }catch(e){km=Math.round(hav(fa,fb)*13)/10;min=estMin(km);}
+    }
+    CS.legs.push({id:CS.legN++,t:CS.nType,fn,tn,km,min});
+    CS.loc_nf=tn;CS.loc_nt='';
+    show(false);
+  }finally{addingLeg=false;}
+}
+let activeDD=null;
+function showDD(loc){
+  hideDD();
+  const inp=document.getElementById('cl_'+loc),dd=document.getElementById('cld_'+loc);
+  if(!inp||!dd)return;
+  const q=locNorm(inp.value.trim());
+  const hits=q?CITIES.filter(c=>locNorm(c.n).includes(q)):CITIES;
+  dd.innerHTML=hits.length?hits.slice(0,20).map(c=>'<div data-csel="'+loc+'" data-cn="'+esc(c.n)+'">'+esc(c.n)+'</div>').join(''):'<div class="no">Aucun résultat</div>';
+  dd.classList.add('open');activeDD=loc;
+}
+function hideDD(){if(!activeDD)return;const dd=document.getElementById('cld_'+activeDD);if(dd)dd.classList.remove('open');activeDD=null;}
+function pv(v){const x=parseFloat(String(v).replace(',','.'));return isFinite(x)&&x>=0?x:0;}
+function cV(id){return pv(CS[id]);}
+function cHm(m){const t=Math.round(m),h=Math.floor(t/60),r=t%60;return h?h+' h '+String(r).padStart(2,'0'):r+' min';}
+function calcUpdate(){
+  const R={km1:cV('r_km1'),km2:cV('r_km2'),h2:cV('r_h2'),wt:cV('r_wait'),tv:cV('r_tva')};
+  let sKm1=0,sKm2=0,sHrs=0,sWait=0,tMin=0,tKm=0;
+  const el=id=>document.getElementById(id);
+  const alpha='ABCDEFGHIJKLMNOPQRSTUVWXYZ';let si=0;
+  CS.legs.forEach((l,i)=>{
+    if(l.t==='wait'){
+      const h=pv(l.h),c=h*R.wt;
+      sWait+=c;tMin+=h*60;
+      if(el('cc_'+l.id))el('cc_'+l.id).textContent=fmt(c);
+      if(el('cd_'+l.id))el('cd_'+l.id).textContent=h.toFixed(1)+' h × '+fmt(R.wt)+'/h = '+fmt(c);
+    }else{
+      const km=pv(l.km),min=pv(l.min),rk=l.t==='ours'?R.km1:R.km2,rh=l.t==='ours'?0:R.h2;
+      const ck=km*rk,ch=min/60*rh,c=ck+ch;
+      if(l.t==='ours')sKm1+=ck;else{sKm2+=ck;sHrs+=ch;}
+      tMin+=min;tKm+=km;si++;
+      if(el('cc_'+l.id))el('cc_'+l.id).textContent=fmt(c);
+      if(el('cd_'+l.id))el('cd_'+l.id).textContent=rh===0
+        ?km.toFixed(1)+' km × '+fmt(rk)+'/km = '+fmt(ck)+'  ·  durée non facturée'
+        :km.toFixed(1)+' km × '+fmt(rk)+'/km = '+fmt(ck)+'  ·  '+cHm(min)+' × '+fmt(rh)+'/h = '+fmt(ch);
+    }
+  });
+  const ht=sKm1+sKm2+sHrs+sWait,tv=ht*R.tv/100,ttc=ht+tv;
+  [['cs_km1',sKm1],['cs_km2',sKm2],['cs_h',sHrs],['cs_w',sWait],['cs_ht',ht],['cs_tv',tv],['cs_ttc',ttc]].forEach(([id,v])=>{const x=el(id);if(x)x.textContent=fmt(v);});
+  if(el('cs_tr'))el('cs_tr').textContent=R.tv;
+  if(el('cm_t'))el('cm_t').textContent=cHm(tMin);
+  if(el('cm_k'))el('cm_k').textContent=tKm.toFixed(1)+' km';
+  try{const o={};Object.keys(CALC_DEF).forEach(k=>o[k]=CS[k]);localStorage.setItem(CALC_KEY,JSON.stringify(o));}catch(e){}
+  si=0;
+  calcText='Mission pick-up\nTarifs : '+fmt(R.km1)+'/km (notre véh.), '+fmt(R.km2)+'/km + '+fmt(R.h2)+'/h (véh. client), '+fmt(R.wt)+'/h (attente)';
+  CS.legs.forEach((l,i)=>{
+    if(l.t==='wait'){const h=pv(l.h);calcText+='\nAttente : '+h.toFixed(1)+' h \u2192 '+fmt(h*R.wt);}
+    else{const f=alpha[si]||'?';si++;const t2=alpha[si]||'?';
+      const km=pv(l.km),min=pv(l.min),rk=l.t==='ours'?R.km1:R.km2,rh=l.t==='ours'?0:R.h2;
+      const cn=l.fn&&l.tn?l.fn+' → '+l.tn+' · ':'';
+      calcText+='\n'+f+' → '+t2+' ('+(l.t==='ours'?'notre véh.':'véh. client')+') : '+cn+km.toFixed(1)+' km, '+cHm(min)+' → '+fmt(km*rk+min/60*rh);}
+  });
+  calcText+='\n\nTotal HT : '+fmt(ht)+'\nTVA '+R.tv+'% : '+fmt(tv)+'\nTotal TTC : '+fmt(ttc)
+    +'\nDurée totale : '+cHm(tMin)+' · '+tKm.toFixed(1)+' km';
+}
+function vCalc(){
+  const alpha='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const CSTEP={r_km1:'0.01',r_km2:'0.01',r_h2:'1',r_wait:'1',r_tva:'0.1'};
+  const ci=(id,lbl)=>'<div class="fld" style="flex:1;min-width:100px"><span class="lbl">'+esc(lbl)+'</span><input id="ci_'+id+'" inputmode="decimal" type="number" min="0" step="'+(CSTEP[id]||'any')+'" value="'+CS[id]+'" data-ci="'+id+'"></div>';
+  const nli=(k,lbl)=>{const v=CS['loc_'+k];return '<div class="fld calc-loc" style="flex:1;min-width:140px"><span class="lbl">'+esc(lbl)+'</span><input id="cl_'+k+'" type="text" autocomplete="off" placeholder="Rechercher..." data-cloc="'+k+'" value="'+esc(v)+'">'+(v?'<button type="button" class="calc-loc-x" data-cclr="'+k+'" aria-label="Effacer">×</button>':'')+'<div class="calc-loc-dd" id="cld_'+k+'"></div></div>';};
+  const isWait=CS.nType==='wait';
+  let si=0;
+  const ld=CS.legs.map(l=>{if(l.t==='wait')return{l,stop:alpha[si]||'?'};const f=alpha[si]||'?';si++;return{l,from:f,to:alpha[si]||'?'};});
+  const rL=d=>{const l=d.l,isW=l.t==='wait';
+    const color=isW?'#d97706':l.t==='ours'?'var(--c-ours)':'var(--c-client)';
+    const tn=isW?'Attente':l.t==='ours'?'Notre véhicule':'Véhicule client';
+    if(isW) return '<div class="calc-route-card" style="border-left-color:'+color+'">' 
+      +'<div class="rc-head"><span class="rc-type" style="color:'+color+'">'+d.stop+' · '+tn+'</span>'
+      +'<div style="display:flex;align-items:center;gap:6px"><span class="calc-cost" id="cc_'+l.id+'">\u2013</span>'
+      +'<button class="calc-del" data-act="ldel" data-lid="'+l.id+'">\u00d7</button></div></div>'
+      +'<div class="rc-fields"><div class="fld"><span class="lbl">Dur\u00e9e \u00b7 h</span><input inputmode="decimal" type="number" min="0" step="0.25" value="'+l.h+'" data-lid="'+l.id+'" data-lf="h"></div></div>'
+      +'<div class="rc-detail" id="cd_'+l.id+'">\u2013</div></div>';
+    return '<div class="calc-route-card" style="border-left-color:'+color+'">' 
+      +'<div class="rc-head"><span class="rc-type" style="color:'+color+'">'+d.from+' \u2192 '+d.to+' \u00b7 '+tn+'</span>'
+      +'<div style="display:flex;align-items:center;gap:6px"><span class="calc-cost" id="cc_'+l.id+'">\u2013</span>'
+      +'<button class="calc-del" data-act="ldel" data-lid="'+l.id+'">\u00d7</button></div></div>'
+      +(l.fn&&l.tn?'<div class="rc-cities">'+esc(l.fn)+' \u2192 '+esc(l.tn)+'</div>':'') 
+      +'<div class="rc-fields"><div class="fld"><span class="lbl">Distance \u00b7 km</span><input inputmode="decimal" type="number" min="0" step="any" value="'+l.km+'" data-lid="'+l.id+'" data-lf="km"></div>'
+      +'<div class="fld"><span class="lbl">Dur\u00e9e \u00b7 min</span><input inputmode="decimal" type="number" min="0" step="1" value="'+l.min+'" data-lid="'+l.id+'" data-lf="min"></div></div>'
+      +'<div class="rc-actions"><button data-act="lret" data-lid="'+l.id+'">\u21a9 Retour</button></div>'
+      +'<div class="rc-detail" id="cd_'+l.id+'">\u2013</div></div>';
+  };
+  const routeHtml=CS.legs.length?ld.map(rL).join(''):'<div class="calc-empty">Aucune étape. Ajoutez un trajet ou une attente ci-dessus.</div>';
+  return '<div class="fade">'
+   +'<div class="hero"><div class="wrap">'
+   +'<div class="eyebrow">APX · Transport</div>'
+   +'<h1 class="h1">Calculateur <span class="y">Pick-up</span></h1>'
+   +'<p>Créez votre itinéraire étape par étape, puis consultez le devis.</p>'
+   +'<div class="calc-chips"><span class="calc-chip c-ours"><i></i>Notre véhicule</span><span class="calc-chip c-client"><i></i>Véhicule client</span><span class="calc-chip c-wait"><i></i>Attente</span></div>'
+   +'</div></div>'
+   +'<div class="wrap" style="padding-top:16px;padding-bottom:48px">'
+   +'<div class="calc-grid"><div>'
+   +'<div class="calc-new">'
+   +'<div class="panel-t" style="margin:0 0 12px"><span style="color:var(--c-ours);font-size:18px">●</span> Ajouter une étape</div>'
+   +'<div class="calc-vtype">'
+   +'<button data-act="ntype" data-nt="ours" class="'+(CS.nType==='ours'?'on on-ours':'')+'">Notre véhicule</button>'
+   +'<button data-act="ntype" data-nt="client" class="'+(CS.nType==='client'?'on on-client':'')+'">Véhicule client</button>'
+   +'<button data-act="ntype" data-nt="wait" class="'+(CS.nType==='wait'?'on on-wait':'')+'">Attente</button>'
+   +'</div>'
+   +(isWait
+     ?'<div style="display:flex;gap:10px;margin-top:10px"><div class="fld" style="flex:1"><span class="lbl">Durée d\'attente · h</span><input id="ci_nwh" inputmode="decimal" type="number" min="0" step="0.25" value="'+CS.nWaitH+'"></div></div>'
+     :'<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">'+nli('nf','Départ')+nli('nt','Arrivée')+'</div>')
+   +'<button class="calc-confirm" data-act="nadd">\u2713 Ajouter</button>'
+   +'</div>'
+   +'<div class="panel" style="margin-top:0">'
+   +'<div class="panel-t" style="margin:0 0 12px"><span style="color:#ef4444;font-size:18px">●</span> Itinéraire'+(CS.legs.length?' <small style="color:var(--muted);font-weight:400">('+CS.legs.length+' étape'+(CS.legs.length>1?'s':'')+')</small>':'')+'</div>'
+   +routeHtml
+   +'</div>'
+   +'</div><div class="calc-side">'
+   +'<div class="panel" aria-live="polite">'
+   +'<div class="panel-t" style="margin-bottom:8px">'+ic('doc')+' Devis de la mission</div>'
+   +'<div class="sm"><span>Km notre véhicule</span><span id="cs_km1">\u2013</span></div>'
+   +'<div class="sm"><span>Km véhicule client</span><span id="cs_km2">\u2013</span></div>'
+   +'<div class="sm"><span>Heures véhicule client</span><span id="cs_h">\u2013</span></div>'
+   +'<div class="sm"><span>Attente</span><span id="cs_w">\u2013</span></div>'
+   +'<div class="sm" style="border-bottom-width:2px"><span>Total HT</span><span id="cs_ht">\u2013</span></div>'
+   +'<div class="sm"><span>TVA <span id="cs_tr">17</span> %</span><span id="cs_tv">\u2013</span></div>'
+   +'<div class="calc-tot"><span class="k">Total TTC</span><span class="v" id="cs_ttc">\u2013</span></div>'
+   +'<div class="calc-meta"><div><small>Durée mission</small><b id="cm_t">\u2013</b></div><div><small>Km au total</small><b id="cm_k">\u2013</b></div></div>'
+   +'<button class="btn block" style="margin-top:14px" data-act="copycalc">'+ic('copy')+' Copier le détail</button>'
+   +'</div>'
+   +'</div></div></div></div></div>';
+}
+
+/* ---------- render ---------- */
+const STEP_OF={size:1,cat:2,summary:3};
+function show(scroll=true){
+  const top=nav[nav.length-1];
+  const views={brand:vBrand,home:vHome,size:()=>vSize(top.cat),cat:()=>vCat(top.cat),summary:vSummary,checkout:()=>vCheckout(top.step||1),done:vDone,bookings:vBookings,calc:vCalc};
+  const y=window.scrollY;
+  $("app").innerHTML=(views[top.v]||vHome)();
+  if(top.v==="calc") calcUpdate();
+  window.scrollTo(0, scroll?0:y);
+  document.body.style.overflow= top.v==="size" ? "hidden" : "";
+
+  const bb=$("backBtn"); bb.hidden=nav.length<=1; bb.innerHTML=ic("back",2.2);
+  const n=bookings().filter(b=>b.date>=ymd(new Date())).length;
+  $("bookingsBtn").innerHTML=`${ic("cal")}<span>Bookings</span>${n?`<b>${n}</b>`:""}`;
+  const s=STEP_OF[top.v], steps=$("steps");
+  steps.hidden = s==null;
+  steps.innerHTML=["Service","Class","Options","Summary","Checkout"].map((t,i)=>`<div class="${i<s?"done":i===s?"on":""}">${i<s?"✓ ":""}${t}</div>`).join("");
+
+  const showBar=st.basket.length && ["home","cat"].includes(top.v);
+  $("obar").classList.toggle("show",!!showBar);
+  if(st.basket.length){
+    const T=totals(), anySized=st.basket.some(e=>Array.isArray(find(e.cid,e.iid).it.p));
+    $("obCount").textContent=`${st.basket.length} service${st.basket.length>1?"s":""}${anySized?" · "+SIZES[st.size??0].n:""} · ${vatTag()}`;
+    $("obTotal").textContent=(T.from?"From ":"")+fmt(T.shown)+(T.open?" + quote":"");
+  }
+  $("obGo").innerHTML=`Summary ${ic("arrow",2.2)}`;
+  const apxOn = top.v==="calc" ? true : top.v==="brand" ? false : top.v==="done" ? (st.lastBooking?.brand==="apx") : top.v==="bookings" ? false : isApx();
+  document.body.classList.toggle("apx", apxOn);
+  $("brandName").innerHTML = top.v==="brand" ? "Auto Ventura · APX" : apxOn ? "<b>APX</b><small>by Rivego</small>" : esc(BRANDS[st.brand||"av"].name);
+  document.querySelectorAll("#vatSw button").forEach(x=>x.classList.toggle("on",x.dataset.vatmode===st.vatMode));
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click",e=>{
+  const sel=e.target.closest('[data-csel]');
+  if(sel){CS['loc_'+sel.dataset.csel]=sel.dataset.cn;hideDD();show(false);return;}
+  if(!e.target.closest('.calc-loc'))hideDD();
+  const t=e.target.closest("button,a"); if(!t) return;
+  const d=t.dataset;
+  if(d.cclr){CS['loc_'+d.cclr]='';show(false);return;}
+  if(t.id==="backBtn") return history.back();
+  if(t.id==="homeBtn") return home();
+  if(t.id==="bookingsBtn") return go("bookings");
+  if(t.id==="obGo") return go("summary");
+
+  if(d.size!=null && d.cat){ st.size=+d.size; return replace("cat",{cat:d.cat}); }
+  if(d.item&&(d.cat==="tyres"||d.cat==="transport")) return go("calc");
+  if(d.item) return toggleItem(d.cat,d.item);
+  if(d.cat) return openCat(d.cat);
+  if(d.setsize!=null){ st.size=+d.setsize; return show(false); }
+  if(d.bill){ st.billing=d.bill; return show(false); }
+  if(d.rm){ st.basket=st.basket.filter(x=>x.key!==d.rm); return show(false); }
+  if(d.date){ st.date=d.date; st.time=null; delete st.errors.date; show(false); $("timePanel").scrollIntoView({behavior:"smooth",block:"start"}); return; }
+  if(d.time){ st.time=d.time; delete st.errors.time; return show(false); }
+  if(d.del){ if(confirm("Delete this booking?")){ saveBookings(bookings().filter(b=>b.ref!==d.del)); show(false);} return; }
+  if(d.brand) return chooseBrand(d.brand);
+  if(d.vatmode){ st.vatMode=d.vatmode; localStorage.setItem(VAT_KEY,st.vatMode); show(false); toast("Prices "+vatTag()); return; }
+  if(d.wnext){ const n=+d.wnext; if(validate(n)){ st.errors={}; go("checkout",{step:n+1}); } return; }
+  if(d.vmode){ st.vmode=d.vmode; return show(false); }
+  if(d.extra){ const i=d.extra; if(st.extras[i]) delete st.extras[i]; else st.extras[i]=1; return show(false); }
+  if(d.exq){ const i=d.exq, q=(st.extras[i]||1)+(+d.d); if(q<1) delete st.extras[i]; else st.extras[i]=Math.min(q,20); return show(false); }
+  if(d.view){ st.lastBooking=bookings().find(b=>b.ref===d.view); return go("done"); }
+
+  switch(d.act){
+    case "back": return history.back();
+    case "home": return home();
+    case "checkout": st.errors={}; return go("checkout",{step:1});
+    case "xmas": if(!inBasket("ceramic","xmas")) st.basket.push({key:entryKey("ceramic","xmas"),cid:"ceramic",iid:"xmas",agreed:""}); return go("summary");
+    case "vclear": st.vmode=null; st.form.make=st.form.model=st.form.plate=""; return show(false);
+    case "terms": st.terms=!st.terms; delete st.errors.terms; return show(false);
+    case "deposit": st.depositPaid=!st.depositPaid; return show(false);
+    case "promo": st.promo=($("promoIn").value||"").trim().toUpperCase(); show(false); toast(st.promo?"Code saved on the booking":"Code cleared"); return;
+    case "invoice": st.form.invoice=!st.form.invoice; return show(false);
+    case "confirm": return confirmBooking();
+    case "copy": return copyText(bookingText(st.lastBooking));
+    case "new": Object.assign(st,blankOrder()); st.brand=null; return home();
+    case "brands": nav.length=1; nav[0]={v:"brand"}; history.pushState({n:1},""); return show();
+    case "sameReturn": st.form.sameReturn=!st.form.sameReturn; return show(false);
+    case "pickupcalc": return go("calc");
+    case "copycalc": return copyText(calcText);
+    case "resetcalc": Object.assign(CS,CALC_DEF);CS.legs=[];CS.legN=1;CS.loc_nf='';CS.loc_nt='';CS.nType='ours';CS.nWaitH=1;show(false);toast("Tarifs réinitialisés");return;
+    case "ntype":{CS.nType=t.dataset.nt;show(false);return;}
+    case "nadd":{addLeg();return;}
+    case "ldel":{CS.legs=CS.legs.filter(x=>x.id!==+t.dataset.lid);show(false);return;}
+    case "lret":{const l=CS.legs.find(x=>x.id===+t.dataset.lid);if(l&&l.fn&&l.tn){CS.legs.push({id:CS.legN++,t:l.t,fn:l.tn,tn:l.fn,km:l.km,min:l.min});show(false);}return;}
+  }
+});
+document.addEventListener("input",e=>{
+  const t=e.target;
+  if(t.id==="promoIn"){ st.promo=t.value.trim().toUpperCase(); }
+  if(t.dataset.f){ st.form[t.dataset.f]=t.value; if(st.errors[t.dataset.f]){delete st.errors[t.dataset.f];t.closest(".fld")?.classList.remove("err");} }
+  if(t.dataset.agree){
+    const en=st.basket.find(x=>x.key===t.dataset.agree); en.agreed=t.value.replace(",","."); en.agreedBasis=st.vatMode;
+    const box=$("totals"); if(box) box.innerHTML=totalsHtml(totals());
+  }
+  if(t.dataset.cloc){CS['loc_'+t.dataset.cloc]=t.value;showDD(t.dataset.cloc);}
+  if(t.dataset.ci){CS[t.dataset.ci]=t.value.replace(",",".");calcUpdate();}
+  if(t.id==='ci_nwh'){CS.nWaitH=t.value.replace(",",".");}
+  if(t.dataset.lid&&t.dataset.lf){const l=CS.legs.find(x=>x.id===+t.dataset.lid);if(l){l[t.dataset.lf]=t.value.replace(",",".");calcUpdate();}}
+});
+document.addEventListener("focusin",e=>{if(e.target.dataset&&e.target.dataset.cloc)showDD(e.target.dataset.cloc);});
+document.addEventListener("change",e=>{
+  const t=e.target;
+});
+
+function copyText(text){
+  const old=()=>{
+    const a=document.createElement("textarea"); a.value=text; a.readOnly=true; a.style.cssText="position:fixed;opacity:0;top:0;font-size:16px";
+    document.body.appendChild(a); a.focus(); a.setSelectionRange(0,text.length);
+    const ok=document.execCommand("copy"); a.remove(); toast(ok?"Copied":"Could not copy");
+  };
+  if(navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(()=>toast("Copied"),old); else old();
+}
+function confirmBooking(){
+  if(!validate(5)) return;
+  const f=st.form;
+  const anySized=st.basket.some(e=>Array.isArray(find(e.cid,e.iid).it.p));
+  const vehicle = st.vmode==="id" ? `${f.make} ${f.model}`.trim()+(f.plate?" · "+f.plate:"") : "";
+  const b={
+    ref:BRANDS[st.brand||"av"].ref+"-"+st.date.slice(2).replace(/-/g,"")+"-"+Math.random().toString(36).slice(2,6).toUpperCase(),
+    brand:st.brand||"av", created:new Date().toISOString(), date:st.date, time:st.time,
+    location:isApx()?null:"Kehlen", pickup:isApx()?f.pickup:null, dropoff:isApx()?(f.sameReturn?f.pickup:f.dropoff):null,
+    size:anySized?(st.size??0):null, vehicle_type:anySized?VEHICLE_TYPE[st.size??0]:null, vehicle,
+    client:{...f},
+    items:st.basket.map(e=>{const {c,it}=find(e.cid,e.iid),{v,b}=entryVal(e);return {cat:c.name,n:it.n+(it.plan?(st.billing==="m"?" (monthly)":" (yearly)"):""),
+      net:v==null?null:r2(netOf(v,b)),gross:v==null?null:r2(grossOf(v,b)),from:!!(it.from&&!hasAgreed(e))};}),
+    extras:extrasList(), totals:totals(), conditions:conditions(),
+    promo:st.promo, terms:true, depositPaid:st.depositPaid,
+  };
+  saveBookings([...bookings(),b]);
+  st.lastBooking=b;
+  Object.assign(st,blankOrder());
+  nav.length=1; nav[0]={v:"done"}; history.pushState({n:1},""); show();
+}
+
+show();
+</script>
+
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script>
+</body>
+</html>
