@@ -1,10 +1,11 @@
-const CACHE = 'apx-v1';
+const CACHE = 'apx-v2';
+const BASE = self.registration.scope;
 const ASSETS = [
-  '/price-checker.html',
-  '/manifest.json',
-  '/icon-192.png',
-  '/icon-512.png'
-];
+  'price-checker.html',
+  'manifest.json',
+  'icon-192.png',
+  'icon-512.png'
+].map(f => BASE + f);
 
 self.addEventListener('install', e => {
   e.waitUntil(
